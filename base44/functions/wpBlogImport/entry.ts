@@ -22,6 +22,16 @@ const PAGE_MAP = {
   '/es/areas-de-servicio/colonial-hills': '/es/areas-de-servicio/colonial-hills', '/es/areas-de-servicio/green-ridge-north': '/es/areas-de-servicio/green-ridge-north',
 };
 
+const EN_TO_ES = {
+  '/': '/es', '/about': '/es/acerca', '/services': '/es/servicios', '/services/general': '/es/servicios/general',
+  '/services/cosmetic': '/es/servicios/cosmetica', '/services/restorative': '/es/servicios/restauracion',
+  '/services/orthodontics': '/es/servicios/ortodoncia', '/financing': '/es/financiacion', '/new-patients': '/es/nuevos-pacientes',
+  '/contact': '/es/contacto', '/blog': '/es/blog', '/service-areas': '/es/areas-de-servicio',
+  '/service-areas/greenspoint': '/es/areas-de-servicio/greenspoint', '/service-areas/imperial-valley': '/es/areas-de-servicio/imperial-valley',
+  '/service-areas/southbrook': '/es/areas-de-servicio/southbrook', '/service-areas/colonial-hills': '/es/areas-de-servicio/colonial-hills',
+  '/service-areas/green-ridge-north': '/es/areas-de-servicio/green-ridge-north',
+};
+
 const isBase44Media = (u) => typeof u === 'string' && u.includes('base44');
 
 async function rehost(base44, url) {
@@ -68,10 +78,12 @@ export default async function (req) {
         return wpSlug;
       };
       const unmapped = new Set();
-      const rewrite = (md) => md.replace(/\]\((https?:\/\/(?:www\.)?greenspointdental\.com[^)\s]*)\)/g, (m, url) => {
-        const u = new URL(url);
+      const rewrite = (md, lang) => md.replace(/\]\(((?:https?:\/\/(?:www\.)?greenspointdental\.com)?\/[^)\s]*)\)/g, (m, url) => {
+        const u = new URL(url, 'https://greenspointdental.com');
         let path = u.pathname.replace(/\/+$/, '') || '/';
+        if (lang === 'es' && EN_TO_ES[path]) return `](${EN_TO_ES[path]}${u.hash || ''})`;
         if (PAGE_MAP[path]) return `](${PAGE_MAP[path]}${u.hash || ''})`;
+        if (path.startsWith('/blog/') || path.startsWith('/es/blog/')) return `](${path})`;
         const es = path.startsWith('/es/');
         const parts = path.split('/').filter(Boolean);
         const slug = es ? parts[1] : parts[0];
@@ -82,10 +94,12 @@ export default async function (req) {
 
       const results = [];
       for (const p of posts) {
-        if (bySlug.has(p.slug)) { results.push({ slug: p.slug, status: 'exists' }); continue; }
+        const prior = bySlug.get(p.slug);
+        const canReplace = prior && Array.isArray(body.replace) && body.replace.includes(p.slug);
+        if (prior && !canReplace) { results.push({ slug: p.slug, status: 'exists' }); continue; }
         try {
-          const image_url = await rehost(base44, p.image_url);
-          const content = rewrite(p.content || '');
+          const image_url = canReplace && isBase44Media(prior.image_url) ? prior.image_url : await rehost(base44, p.image_url);
+          const content = rewrite(p.content || '', p.lang);
           const words = content.split(/\s+/).length;
           const rec = {
             title: p.title, slug: p.slug, translation_slug: p.translation_slug || null,
@@ -94,9 +108,14 @@ export default async function (req) {
             published_date: p.published_date,
           };
           if (p.lang === 'es') { rec.title_es = p.title; rec.content_es = content; rec.excerpt_es = p.excerpt; }
-          const created = await BP.create(rec);
-          bySlug.set(p.slug, created);
-          results.push({ slug: p.slug, status: 'created', id: created.id });
+          if (canReplace) {
+            await BP.update(prior.id, rec);
+            results.push({ slug: p.slug, status: 'replaced', id: prior.id });
+          } else {
+            const created = await BP.create(rec);
+            bySlug.set(p.slug, created);
+            results.push({ slug: p.slug, status: 'created', id: created.id });
+          }
         } catch (e) {
           results.push({ slug: p.slug, status: 'error', error: String(e.message || e) });
         }
