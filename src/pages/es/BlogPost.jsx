@@ -9,6 +9,7 @@ import { ArrowLeft, Clock, User, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import ReactMarkdown from 'react-markdown';
+import { isPostLive } from '@/lib/blogVisibility';
 import LanguageSwitcher from '@/components/blog/LanguageSwitcher';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
 
@@ -29,7 +30,7 @@ export default function BlogPostPageES() {
     queryFn: () => base44.entities.BlogPost.filter({ slug }),
   });
 
-  const post = posts[0];
+  const post = posts.find(isPostLive);
 
   if (isLoading) {
     return (
