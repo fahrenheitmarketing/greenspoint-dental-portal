@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { isPostLive } from '@/lib/blogVisibility';
 
 const categoryLabels = {
   'general-dentistry': 'Odontología General',
@@ -36,7 +37,7 @@ export default function BlogES() {
 
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ['blogPosts'],
-    queryFn: () => base44.entities.BlogPost.list('-published_date', 200),
+    queryFn: () => base44.entities.BlogPost.list('-published_date', 500),
   });
 
   const filtered = posts.filter(post => {
@@ -47,7 +48,7 @@ export default function BlogES() {
       title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     const hasSpanishContent = !!(post.title_es || post.content_es);
-    return matchesCategory && matchesSearch && post.published !== false && hasSpanishContent;
+    return matchesCategory && matchesSearch && isPostLive(post) && hasSpanishContent;
   });
 
   const displayed = filtered.slice(0, displayCount);
