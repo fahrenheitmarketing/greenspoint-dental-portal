@@ -15,6 +15,10 @@ import InternalLinkHub from '@/components/seo/InternalLinkHub';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
 
 const categoryLabels = {
+  'general-dentistry': 'General Dentistry',
+  'cosmetic-dentistry': 'Cosmetic Dentistry',
+  'restorative-dentistry': 'Restorative Dentistry',
+  'orthodontics': 'Orthodontics',
   'affordable-dentistry': 'Affordable Dentistry',
   'dental-health': 'Dental Health',
   'smile-confidence': 'Smile & Confidence',
