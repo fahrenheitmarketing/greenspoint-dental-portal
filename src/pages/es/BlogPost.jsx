@@ -20,6 +20,10 @@ const categoryLabels = {
   'orthodontics': 'Ortodoncia',
   'family-dental': 'Dental Familiar',
   'insurance-financing': 'Seguros y Financiamiento',
+  'dental-health': 'Salud Dental',
+  'smile-confidence': 'Sonrisa y Confianza',
+  'community': 'Comunidad',
+  'affordable-dentistry': 'Odontología Asequible',
 };
 
 export default function BlogPostPageES() {
