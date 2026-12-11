@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, Clock, User, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
+import { isPostLive } from '@/lib/blogVisibility';
 import ReactMarkdown from 'react-markdown';
 import LanguageSwitcher from '@/components/blog/LanguageSwitcher';
 import { serviceLinks } from '@/lib/serviceLinks';
@@ -85,7 +86,7 @@ export default function BlogPostPage() {
     queryFn: () => base44.entities.BlogPost.filter({ slug }),
   });
 
-  const post = posts[0];
+  const post = posts.find(isPostLive);
 
   if (isLoading) {
     return (
