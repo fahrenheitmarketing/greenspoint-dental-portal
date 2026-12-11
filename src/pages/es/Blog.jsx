@@ -19,6 +19,9 @@ const categoryLabels = {
   'orthodontics': 'Ortodoncia',
   'family-dental': 'Dental Familiar',
   'insurance-financing': 'Seguros y Financiamiento',
+  'dental-health': 'Salud Dental',
+  'smile-confidence': 'Sonrisa y Confianza',
+  'community': 'Comunidad',
 };
 
 const categoryColors = {
@@ -28,6 +31,9 @@ const categoryColors = {
   'orthodontics': 'bg-chart-3/10 text-chart-3',
   'family-dental': 'bg-chart-4/10 text-chart-4',
   'insurance-financing': 'bg-chart-5/10 text-chart-5',
+  'dental-health': 'bg-primary/10 text-primary',
+  'smile-confidence': 'bg-accent/10 text-accent',
+  'community': 'bg-chart-1/10 text-chart-1',
 };
 
 export default function BlogES() {
