@@ -155,7 +155,8 @@ export default async function (req) {
         if (!m) continue;
         const h = norm(m[1]);
         const t = norm(p.title);
-        if (!h || !(t.startsWith(h.slice(0, 18)) || h.startsWith(t.slice(0, 18)))) { results.push({ slug: p.slug, status: 'kept', heading: m[1] }); continue; }
+        const forced = Array.isArray(body.force) && body.force.includes(p.slug);
+        if (!forced && !h || !forced && !(t.startsWith(h.slice(0, 18)) || h.startsWith(t.slice(0, 18)))) { results.push({ slug: p.slug, status: 'kept', heading: m[1] }); continue; }
         const content = p.content.slice(m[0].length);
         const upd = { content };
         if (p.content_es) upd.content_es = content;
