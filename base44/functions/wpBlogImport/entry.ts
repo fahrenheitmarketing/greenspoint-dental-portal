@@ -146,6 +146,25 @@ export default async function (req) {
       return Response.json({ results, remaining });
     }
 
+    if (body.mode === 'stripLeadHeading') {
+      const all = (await listAll(base44)).filter((p) => (p.published_date || '') > '2026-09-11');
+      const norm = (s) => (s || '').toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, '').trim();
+      const results = [];
+      for (const p of all) {
+        const m = (p.content || '').match(/^#{1,3} (.+)\n+/);
+        if (!m) continue;
+        const h = norm(m[1]);
+        const t = norm(p.title);
+        if (!h || !(t.startsWith(h.slice(0, 18)) || h.startsWith(t.slice(0, 18)))) { results.push({ slug: p.slug, status: 'kept', heading: m[1] }); continue; }
+        const content = p.content.slice(m[0].length);
+        const upd = { content };
+        if (p.content_es) upd.content_es = content;
+        if (body.apply) await BP.update(p.id, upd);
+        results.push({ slug: p.slug, status: body.apply ? 'stripped' : 'would-strip' });
+      }
+      return Response.json({ results });
+    }
+
     return Response.json({ error: 'unknown mode' }, { status: 400 });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
