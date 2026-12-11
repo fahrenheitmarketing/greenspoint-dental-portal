@@ -9,6 +9,7 @@ import { BookOpen, Search, Calendar } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
+import { isPostLive } from '@/lib/blogVisibility';
 
 const categoryLabels = {
   'general-dentistry': 'General Dentistry',
@@ -41,7 +42,7 @@ export default function Blog() {
 
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ['blogPosts'],
-    queryFn: () => base44.entities.BlogPost.list('-published_date', 200),
+    queryFn: () => base44.entities.BlogPost.list('-published_date', 500),
   });
 
   const filtered = posts.filter(post => {
@@ -50,7 +51,7 @@ export default function Blog() {
       post.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.excerpt?.toLowerCase().includes(searchQuery.toLowerCase());
     const isEnglishPost = !post.title_es && !post.content_es;
-    return matchesCategory && matchesSearch && post.published !== false && isEnglishPost;
+    return matchesCategory && matchesSearch && isPostLive(post) && isEnglishPost;
   });
 
   const displayed = filtered.slice(0, displayCount);
