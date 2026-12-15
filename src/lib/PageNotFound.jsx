@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Phone } from 'lucide-react';
+import useNoIndex from '@/hooks/useNoIndex';
 
 const COPY = {
   en: {
@@ -30,6 +31,8 @@ const COPY = {
 export default function PageNotFound({}) {
   const location = useLocation();
   const copy = location.pathname.startsWith('/es') ? COPY.es : COPY.en;
+
+  useNoIndex();
 
   useEffect(() => {
     const meta = document.createElement('meta');

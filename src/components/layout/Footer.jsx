@@ -169,13 +169,25 @@ export default function Footer() {
           <div className="flex flex-col sm:flex-row items-center justify-center flex-wrap gap-x-3 gap-y-1">
             <p>© {new Date().getFullYear()} Greenspoint Dental. {isSpanish ? 'Todos los derechos reservados.' : 'All rights reserved.'}</p>
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-              <a href={isSpanish ? "https://greenspointdental.com/es/politica-de-privacidad/" : "https://greenspointdental.com/privacy-policy/"} className="hover:text-secondary transition-colors">
-                {isSpanish ? 'Política de Privacidad' : 'Privacy Policy'}
-              </a>
+              {isSpanish ? (
+                <Link to="/es/politica-de-privacidad" className="hover:text-secondary transition-colors">
+                  Política de Privacidad
+                </Link>
+              ) : (
+                <a href="https://greenspointdental.com/privacy-policy/" className="hover:text-secondary transition-colors">
+                  Privacy Policy
+                </a>
+              )}
               <span aria-hidden="true" className="hidden sm:inline text-background/20">|</span>
-              <a href={isSpanish ? "https://greenspointdental.com/es/terminos-del-servicio/" : "https://greenspointdental.com/terms-of-service/"} className="hover:text-secondary transition-colors">
-                {isSpanish ? 'Términos de Servicio' : 'Terms of Service'}
-              </a>
+              {isSpanish ? (
+                <Link to="/es/terminos-del-servicio" className="hover:text-secondary transition-colors">
+                  Términos de Servicio
+                </Link>
+              ) : (
+                <a href="https://greenspointdental.com/terms-of-service/" className="hover:text-secondary transition-colors">
+                  Terms of Service
+                </a>
+              )}
             </div>
           </div>
           <p>{isSpanish ? 'Odontología General, Cosmética y Restauradora' : 'General, Cosmetic & Restorative Dentistry'}</p>

@@ -60,6 +60,9 @@ const routeMap = {
     '/es/areas-de-servicio/southbrook': '/es/areas-de-servicio/southbrook',
     '/es/areas-de-servicio/colonial-hills': '/es/areas-de-servicio/colonial-hills',
     '/es/areas-de-servicio/green-ridge-north': '/es/areas-de-servicio/green-ridge-north',
+    '/services/specials': '/es/servicios/especiales',
+    '/privacy-policy': '/es/politica-de-privacidad',
+    '/terms-of-service': '/es/terminos-del-servicio',
   }
 };
 
@@ -82,6 +85,9 @@ const esToEnMap = {
   '/es/areas-de-servicio/southbrook': '/service-areas/southbrook',
   '/es/areas-de-servicio/colonial-hills': '/service-areas/colonial-hills',
   '/es/areas-de-servicio/green-ridge-north': '/service-areas/green-ridge-north',
+  '/es/servicios/especiales': '/services/specials',
+  '/es/politica-de-privacidad': '/privacy-policy',
+  '/es/terminos-del-servicio': '/terms-of-service',
 };
 
 function toEnPath(path) {
@@ -130,7 +136,9 @@ export default function Navbar() {
   const post = navPost ? { slug: navPost.slug, lang: candidate.lang } : null;
   const translationSlug = navPost ? navPost.translation_slug : null;
 
-  const enPath = candidate && candidate.lang === 'en' ? location.pathname.replace(/\/$/, '') : toEnPath(location.pathname);
+  // On a Spanish path the English counterpart comes from esToEnMap. On any other path
+  // the English path is the path itself, so routeMap.es can map it to its Spanish page.
+  const enPath = isSpanish ? toEnPath(location.pathname) : (location.pathname.replace(/\/$/, '') || '/');
 
   const handleLanguageSwitch = (lang) => {
     if (lang === 'es') {
@@ -165,7 +173,7 @@ export default function Navbar() {
         { label: 'Blog', path: '/es/blog' },
         { label: 'Pacientes Nuevos', path: '/es/nuevos-pacientes' },
         { label: 'Contacto', path: '/es/contacto' },
-        { label: '⭐ Ofertas', path: '/services/specials' },
+        { label: '⭐ Ofertas', path: '/es/servicios/especiales' },
       ]
     : [
         { label: 'About', path: '/about' },

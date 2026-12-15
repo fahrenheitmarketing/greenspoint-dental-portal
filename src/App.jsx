@@ -208,6 +208,9 @@ import GeneralDentistryES from './pages/es/services/GeneralDentistry';
 import CosmeticDentistryES from './pages/es/services/CosmeticDentistry';
 import RestorativeDentistryES from './pages/es/services/RestorativeDentistry';
 import OrthodonticsES from './pages/es/services/Orthodontics';
+import SpecialsES from './pages/es/services/Specials';
+import PrivacyPolicyES from './pages/es/PrivacyPolicy';
+import TermsOfServiceES from './pages/es/TermsOfService';
 import ServiceAreasES from './pages/es/service-areas/ServiceAreas';
 import GreenspointES from './pages/es/service-areas/Greenspoint';
 import ImperialValleyES from './pages/es/service-areas/ImperialValley';
@@ -349,10 +352,13 @@ const AuthenticatedApp = () => {
         <Route path="/es/servicios/cosmetica" element={<CosmeticDentistryES />} />
         <Route path="/es/servicios/restauracion" element={<RestorativeDentistryES />} />
         <Route path="/es/servicios/ortodoncia" element={<OrthodonticsES />} />
+        <Route path="/es/servicios/especiales" element={<SpecialsES />} />
         <Route path="/es/financiacion" element={<FinancingES />} />
         <Route path="/es/nuevos-pacientes" element={<NewPatientsES />} />
         <Route path="/es/blog" element={<BlogES />} />
         <Route path="/es/contacto" element={<ContactES />} />
+        <Route path="/es/politica-de-privacidad" element={<PrivacyPolicyES />} />
+        <Route path="/es/terminos-del-servicio" element={<TermsOfServiceES />} />
         <Route path="/es/areas-de-servicio" element={<ServiceAreasES />} />
         <Route path="/es/areas-de-servicio/greenspoint" element={<GreenspointES />} />
         <Route path="/es/areas-de-servicio/imperial-valley" element={<ImperialValleyES />} />

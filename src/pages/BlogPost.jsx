@@ -16,6 +16,7 @@ import { postBreadcrumbs } from '@/lib/serviceHubs';
 import { Breadcrumbs } from '@/components/service-areas/greenspoint/Breadcrumbs';
 import InternalLinkHub from '@/components/seo/InternalLinkHub';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
+import useNoIndex from '@/hooks/useNoIndex';
 
 const categoryLabels = {
   'general-dentistry': 'General Dentistry',
@@ -91,6 +92,9 @@ export default function BlogPostPage({ slug }) {
   });
 
   const post = posts.find(candidate => isPostLive(candidate) && !isPostRetired(candidate));
+
+  // A post that is not live yet (or does not exist) has nothing to index.
+  useNoIndex(!isLoading && !post);
 
   if (isLoading) {
     return (

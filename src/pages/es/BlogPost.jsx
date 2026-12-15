@@ -16,6 +16,7 @@ import LanguageSwitcher from '@/components/blog/LanguageSwitcher';
 import PostHubSection from '@/components/blog/PostHubSection';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
 import InternalLinkHubES from '@/components/seo/InternalLinkHubES';
+import useNoIndex from '@/hooks/useNoIndex';
 
 const categoryLabels = {
   'general-dentistry': 'Odontología General',
@@ -37,6 +38,9 @@ export default function BlogPostPageES({ slug }) {
   });
 
   const post = posts.find(candidate => isPostLive(candidate) && !isPostRetired(candidate));
+
+  // Un artículo que aún no está publicado (o no existe) no tiene nada que indexar.
+  useNoIndex(!isLoading && !post);
 
   if (isLoading) {
     return (
