@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { isPostLive, isPostRetired } from '@/lib/blogVisibility';
+import { isPostVisible } from '@/lib/blogVisibility';
 
 const LOGO_URL = "https://media.base44.com/images/public/user_696032597527e77c90fca3ba/15765cb4d_image.png";
 
@@ -84,9 +84,6 @@ const esToEnMap = {
   '/es/areas-de-servicio/green-ridge-north': '/service-areas/green-ridge-north',
 };
 
-const EN_STATIC_PATHS = new Set(Object.keys(routeMap.en));
-const ES_STATIC_PATHS = new Set(Object.values(routeMap.es));
-
 function toEnPath(path) {
   // Strip trailing slash for matching
   const clean = path.replace(/\/$/, '') || '/';
@@ -94,17 +91,19 @@ function toEnPath(path) {
   return '/';
 }
 
-// Posts sit at one root segment in English (/<slug>) and under /es/ in Spanish
-// (/es/<slug>). Anything else is a static page handled by the maps above.
-function postFromPath(path) {
+// A post sits at one root segment in English (/<slug>) or one segment under /es/
+// (/es/<slug>). Shape alone is only a candidate: a path is a post only when a
+// BlogPost record owns that slug, so a static page added at the root or under
+// /es/ is never treated as one, and no list of static paths has to be maintained.
+function postCandidate(path) {
   const clean = path.replace(/\/$/, '') || '/';
   if (clean.startsWith('/es/')) {
     const rest = clean.slice(4);
-    if (rest && !rest.includes('/') && !ES_STATIC_PATHS.has(clean)) return { slug: rest, lang: 'es' };
+    if (rest && !rest.includes('/')) return { slug: rest, lang: 'es' };
     return null;
   }
   const rest = clean.slice(1);
-  if (rest && !rest.includes('/') && !EN_STATIC_PATHS.has(clean)) return { slug: rest, lang: 'en' };
+  if (rest && !rest.includes('/')) return { slug: rest, lang: 'en' };
   return null;
 }
 
@@ -115,18 +114,23 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const isSpanish = location.pathname.startsWith('/es');
-  const post = postFromPath(location.pathname);
+  const candidate = postCandidate(location.pathname);
 
-  // On a post page, look up its pair so both directions follow translation_slug.
+  // Registered post paths come from the records themselves: a record's slug is its
+  // page. Only a live, non-retired record makes the path a post.
   const { data: navPosts = [] } = useQuery({
-    queryKey: ['navPostTranslation', post ? post.slug : null],
-    queryFn: () => base44.entities.BlogPost.filter({ slug: post.slug }),
-    enabled: !!post,
+    queryKey: ['navPost', candidate ? candidate.slug : null],
+    queryFn: () => base44.entities.BlogPost.filter({ slug: candidate.slug }),
+    enabled: !!candidate,
+    staleTime: Infinity,
   });
-  const navPost = post ? navPosts.find((p) => isPostLive(p) && !isPostRetired(p)) : null;
+  const navPost = candidate
+    ? navPosts.find((p) => p.slug === candidate.slug && isPostVisible(p))
+    : null;
+  const post = navPost ? { slug: navPost.slug, lang: candidate.lang } : null;
   const translationSlug = navPost ? navPost.translation_slug : null;
 
-  const enPath = post && post.lang === 'en' ? location.pathname.replace(/\/$/, '') : toEnPath(location.pathname);
+  const enPath = candidate && candidate.lang === 'en' ? location.pathname.replace(/\/$/, '') : toEnPath(location.pathname);
 
   const handleLanguageSwitch = (lang) => {
     if (lang === 'es') {

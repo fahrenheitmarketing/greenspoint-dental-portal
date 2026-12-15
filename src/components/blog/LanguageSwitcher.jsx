@@ -15,7 +15,7 @@ export default function LanguageSwitcher({ currentLang, translationSlug }) {
       className="max-w-3xl mx-auto px-4 pb-12 text-sm text-muted-foreground gd-lang-switcher inline-flex"
       style={{ display: 'block' }}
     >
-      <span className="text-muted-foreground mr-2">Read in:</span>
+      <span className="text-muted-foreground mr-2">{currentLang === 'es' ? 'Leer en:' : 'Read in:'}</span>
       <ul className="inline-flex gap-2 m-0 p-0 list-none">
         <li className="lang-item lang-item-en lang-item-first">
           {enActive ? (

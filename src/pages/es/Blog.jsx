@@ -11,6 +11,7 @@ import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { isPostVisible } from '@/lib/blogVisibility';
+import { SERVICES, SERVICE_KEYS } from '@/lib/serviceHubs';
 import { postPath } from '@/lib/postPaths';
 
 const categoryLabels = {
@@ -38,7 +39,7 @@ const categoryColors = {
 };
 
 export default function BlogES() {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeService, setActiveService] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [displayCount, setDisplayCount] = useState(12);
 
@@ -50,12 +51,12 @@ export default function BlogES() {
   const filtered = posts.filter(post => {
     const title = post.title_es || post.title || '';
     const excerpt = post.excerpt_es || post.excerpt || '';
-    const matchesCategory = activeCategory === 'all' || post.category === activeCategory;
+    const matchesService = activeService === 'all' || post.service === activeService;
     const matchesSearch = !searchQuery ||
       title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     const hasSpanishContent = !!(post.title_es || post.content_es);
-    return matchesCategory && matchesSearch && isPostVisible(post) && hasSpanishContent;
+    return matchesService && matchesSearch && isPostVisible(post) && hasSpanishContent;
   });
 
   const displayed = filtered.slice(0, displayCount);
@@ -93,22 +94,22 @@ export default function BlogES() {
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <div className="flex flex-wrap gap-2">
               <button
-                onClick={() => setActiveCategory('all')}
+                onClick={() => setActiveService('all')}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                  activeCategory === 'all' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
+                  activeService === 'all' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
                 }`}
               >
                 Todos los Artículos
               </button>
-              {Object.entries(categoryLabels).map(([key, label]) => (
+              {SERVICE_KEYS.map((key) => (
                 <button
                   key={key}
-                  onClick={() => setActiveCategory(key)}
+                  onClick={() => setActiveService(key)}
                   className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                    activeCategory === key ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
+                    activeService === key ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
                   }`}
                 >
-                  {label}
+                  {SERVICES[key].nameEs}
                 </button>
               ))}
             </div>
