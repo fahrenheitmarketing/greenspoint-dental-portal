@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, ArrowRight } from 'lucide-react';
+import { CheckCircle, Sparkles, Star, ArrowRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import InternalLinkHubES from '@/components/seo/InternalLinkHubES';
@@ -51,12 +51,21 @@ export default function SpecialsES() {
       {/* Hero */}
       <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 text-center">
+          <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary text-sm font-semibold px-4 py-2 rounded-full mb-6">
+            <Sparkles className="w-4 h-4" />
+            Ofertas por Tiempo Limitado
+          </div>
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl text-foreground mb-6 leading-tight">
             Transformaciones de Sonrisa a Precios que Tienen Sentido
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
             Creemos que todos merecen una sonrisa de la que sentirse orgullosos. Estas ofertas son nuestra forma de hacer que la atención estética y de ortodoncia de alta calidad sea verdaderamente accesible: sin concesiones ni cargos ocultos.
           </p>
+          <Link to="/es/contacto">
+            <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full px-8 font-semibold gap-2">
+              Reserve su Consulta Gratuita <ArrowRight className="w-4 h-4" />
+            </Button>
+          </Link>
         </div>
       </section>
 
@@ -70,6 +79,9 @@ export default function SpecialsES() {
               viewport={{ once: true }}
               className="order-2 lg:order-1"
             >
+              <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+                <Star className="w-3.5 h-3.5" /> Oferta Destacada
+              </div>
               <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-4">
                 Carillas de Porcelana — <span className="text-primary">$695 Cada Una</span>
               </h2>
@@ -117,7 +129,7 @@ export default function SpecialsES() {
             >
               <img
                 src={VENEER_IMAGE}
-                alt="Beautiful smile after porcelain veneers"
+                alt="Sonrisa hermosa después de carillas de porcelana"
                 className="rounded-3xl shadow-2xl w-full object-cover"
               />
             </motion.div>
@@ -141,7 +153,7 @@ export default function SpecialsES() {
             >
               <img
                 src={ORTHO_IMAGE}
-                alt="Happy teen and mom smiling with braces"
+                alt="Adolescente feliz y mamá sonriendo con frenos"
                 className="rounded-3xl shadow-2xl w-full object-cover"
               />
             </motion.div>
@@ -151,6 +163,9 @@ export default function SpecialsES() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
+              <div className="inline-flex items-center gap-2 bg-secondary/10 text-secondary text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+                <Star className="w-3.5 h-3.5" /> Oferta Familiar
+              </div>
               <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-4">
                 Ortodoncia — <span className="text-primary">Desde $3,850</span>
               </h2>
