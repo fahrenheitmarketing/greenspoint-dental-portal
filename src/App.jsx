@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -111,6 +111,90 @@ import BlogPostSmileJobInterviews from './pages/BlogPostSmileJobInterviews';
 import BlogPostDentalFinancingGuide from './pages/BlogPostDentalFinancingGuide';
 import BlogPostHealthySmileSocialLife from './pages/BlogPostHealthySmileSocialLife';
 
+// Spanish blog post pages, one standalone page per post at /es/<slug>
+import BlogPostProtectoresBucalesDeportesBracketsEs from './pages/BlogPostProtectoresBucalesDeportesBracketsEs';
+import BlogPostDiabetesYSaludBucalEs from './pages/BlogPostDiabetesYSaludBucalEs';
+import BlogPostErosionDentalBebidasAcidasEs from './pages/BlogPostErosionDentalBebidasAcidasEs';
+import BlogPostTabacoSinHumoEfectosEnLaBocaEs from './pages/BlogPostTabacoSinHumoEfectosEnLaBocaEs';
+import BlogPostPiercingsBucalesRiesgosEs from './pages/BlogPostPiercingsBucalesRiesgosEs';
+import BlogPostRaspadorDeLenguaEsNecesarioEs from './pages/BlogPostRaspadorDeLenguaEsNecesarioEs';
+import BlogPostBocaSecaCausasYAlivioEs from './pages/BlogPostBocaSecaCausasYAlivioEs';
+import BlogPostSintomasDenticionAlivioSeguroEs from './pages/BlogPostSintomasDenticionAlivioSeguroEs';
+import BlogPostEvitarCariesDuranteLasFiestasEs from './pages/BlogPostEvitarCariesDuranteLasFiestasEs';
+import BlogPostChicleSinAzucarXilitolDientesEs from './pages/BlogPostChicleSinAzucarXilitolDientesEs';
+import BlogPostIrrigadorDentalOHiloDentalEs from './pages/BlogPostIrrigadorDentalOHiloDentalEs';
+import BlogPostProtectoresNocturnosBruxismoEs from './pages/BlogPostProtectoresNocturnosBruxismoEs';
+import BlogPostChuponYChuparseElDedoDientesEs from './pages/BlogPostChuponYChuparseElDedoDientesEs';
+import BlogPostDolorDeMuelasDelJuicioEs from './pages/BlogPostDolorDeMuelasDelJuicioEs';
+import BlogPostAftaOHerpesLabialDiferenciasEs from './pages/BlogPostAftaOHerpesLabialDiferenciasEs';
+import BlogPostEnciasInflamadasCausasEs from './pages/BlogPostEnciasInflamadasCausasEs';
+import BlogPostSintomasAtmDolorDeMandibulaEs from './pages/BlogPostSintomasAtmDolorDeMandibulaEs';
+import BlogPostMalAlientoCausasYSolucionesEs from './pages/BlogPostMalAlientoCausasYSolucionesEs';
+import BlogPostDentadurasVsPuentesDentalesEs from './pages/BlogPostDentadurasVsPuentesDentalesEs';
+import BlogPostPrimeraVisitaDentalDeTuHijoEs from './pages/BlogPostPrimeraVisitaDentalDeTuHijoEs';
+import BlogPostSelladoresDentalesQueSonEs from './pages/BlogPostSelladoresDentalesQueSonEs';
+import BlogPostBondingDentalDienteAstilladoEs from './pages/BlogPostBondingDentalDienteAstilladoEs';
+import BlogPostDienteRotoOAstilladoQueHacerEs from './pages/BlogPostDienteRotoOAstilladoQueHacerEs';
+import BlogPostRetenedoresDespuesDeBracketsEs from './pages/BlogPostRetenedoresDespuesDeBracketsEs';
+import BlogPostDientesSensiblesCausasTratamientoEs from './pages/BlogPostDientesSensiblesCausasTratamientoEs';
+import BlogPostRevisionCancerOralDentistaEs from './pages/BlogPostRevisionCancerOralDentistaEs';
+import BlogPostGuiaCoronasDentalesEs from './pages/BlogPostGuiaCoronasDentalesEs';
+import BlogPostMaximizarBeneficiosSeguroDentalEs from './pages/BlogPostMaximizarBeneficiosSeguroDentalEs';
+import BlogPostEntenderEmpastesDentalesCariesEs from './pages/BlogPostEntenderEmpastesDentalesCariesEs';
+import BlogPostOdontologiaRestaurativaGreenspointEs from './pages/BlogPostOdontologiaRestaurativaGreenspointEs';
+import BlogPostOdontologiaCosmeticaRenuevaSonrisaEs from './pages/BlogPostOdontologiaCosmeticaRenuevaSonrisaEs';
+import BlogPostGuiasOrtodonciaAlinearDientesEs from './pages/BlogPostGuiasOrtodonciaAlinearDientesEs';
+import BlogPostCuidadoDentalFamiliarGreenspointEs from './pages/BlogPostCuidadoDentalFamiliarGreenspointEs';
+import BlogPostHabitosDentalesDiariosEs from './pages/BlogPostHabitosDentalesDiariosEs';
+import BlogPostGreenspointDentalNorteHoustonEs from './pages/BlogPostGreenspointDentalNorteHoustonEs';
+import BlogPostGuiaVisitaNuevoPacienteEs from './pages/BlogPostGuiaVisitaNuevoPacienteEs';
+import BlogPostRevisionDentalAntesDeClasesEs from './pages/BlogPostRevisionDentalAntesDeClasesEs';
+import BlogPostDietaYSaludDentalEs from './pages/BlogPostDietaYSaludDentalEs';
+import BlogPostMitosDentalesNinosHoustonEs from './pages/BlogPostMitosDentalesNinosHoustonEs';
+import BlogPostTeethWhiteningProfessionalVsStoreEs from './pages/BlogPostTeethWhiteningProfessionalVsStoreEs';
+import BlogPostCostOfSkippingCheckupsEs from './pages/BlogPostCostOfSkippingCheckupsEs';
+import BlogPostOvercomeDentalAnxietyEs from './pages/BlogPostOvercomeDentalAnxietyEs';
+import BlogPostDentalVeneersGuideEs from './pages/BlogPostDentalVeneersGuideEs';
+import BlogPostAtencionDentalSinSeguroEs from './pages/BlogPostAtencionDentalSinSeguroEs';
+import BlogPostBracesForAdultsEs from './pages/BlogPostBracesForAdultsEs';
+import BlogPostDentalEmergenciesWhatToDoEs from './pages/BlogPostDentalEmergenciesWhatToDoEs';
+import BlogPostHealthySmileSocialLifeEs from './pages/BlogPostHealthySmileSocialLifeEs';
+import BlogPostUnderstandingDentalXraysEs from './pages/BlogPostUnderstandingDentalXraysEs';
+import BlogPostFirstDentalVisitInYearsEs from './pages/BlogPostFirstDentalVisitInYearsEs';
+import BlogPostDentalFinancingGuideEs from './pages/BlogPostDentalFinancingGuideEs';
+import BlogPostSmileJobInterviewsEs from './pages/BlogPostSmileJobInterviewsEs';
+import BlogPostBilingualDentalCareImportanceEs from './pages/BlogPostBilingualDentalCareImportanceEs';
+import BlogPostRootCanalsExplainedEs from './pages/BlogPostRootCanalsExplainedEs';
+import BlogPostMaximizeDentalInsuranceBenefitsEs from './pages/BlogPostMaximizeDentalInsuranceBenefitsEs';
+import BlogPostOralHealthOverallHealthEs from './pages/BlogPostOralHealthOverallHealthEs';
+import BlogPostDentalCrownsExplainedEs from './pages/BlogPostDentalCrownsExplainedEs';
+import BlogPostGuiaTransformacionSonrisaEs from './pages/BlogPostGuiaTransformacionSonrisaEs';
+import BlogPostAtencionDentalMayoresEs from './pages/BlogPostAtencionDentalMayoresEs';
+import BlogPostSonrisaAutoestimaEs from './pages/BlogPostSonrisaAutoestimaEs';
+import BlogPostAhorrarAtencionDentalEs from './pages/BlogPostAhorrarAtencionDentalEs';
+import BlogPostEnfermedadEnciasSenalesPrevencionEs from './pages/BlogPostEnfermedadEnciasSenalesPrevencionEs';
+import BlogPostCuidadoDentalEmbarazoEs from './pages/BlogPostCuidadoDentalEmbarazoEs';
+import BlogPostInvisalignVsBracketsEs from './pages/BlogPostInvisalignVsBracketsEs';
+import BlogPostFumarAfectaDientesEs from './pages/BlogPostFumarAfectaDientesEs';
+import BlogPostPorQueColmillosAmarillosEs from './pages/BlogPostPorQueColmillosAmarillosEs';
+import BlogPostBebidasBocaFrescaEs from './pages/BlogPostBebidasBocaFrescaEs';
+import BlogPostLuzAzulDentistaEs from './pages/BlogPostLuzAzulDentistaEs';
+import BlogPostHabitosParafuncionalesEs from './pages/BlogPostHabitosParafuncionalesEs';
+import BlogPostNecesitasCepilloElectricoEs from './pages/BlogPostNecesitasCepilloElectricoEs';
+import BlogPostMasticarMejoraSaludDentalEs from './pages/BlogPostMasticarMejoraSaludDentalEs';
+import BlogPostVapeoDientesEnciasEs from './pages/BlogPostVapeoDientesEnciasEs';
+import BlogPostComoDanaLaCariesDientesEs from './pages/BlogPostComoDanaLaCariesDientesEs';
+import BlogPostArreglarDienteTorcidoEs from './pages/BlogPostArreglarDienteTorcidoEs';
+import BlogPostQueHacerEnciasRecedidasEs from './pages/BlogPostQueHacerEnciasRecedidasEs';
+import BlogPostLispVsEmpujeLingualEs from './pages/BlogPostLispVsEmpujeLingualEs';
+import BlogPostQueComerDespuesProcedimientosDentalesEs from './pages/BlogPostQueComerDespuesProcedimientosDentalesEs';
+import BlogPostImplantesVsDentadurasEs from './pages/BlogPostImplantesVsDentadurasEs';
+import BlogPostImportanciaDientesLecheEs from './pages/BlogPostImportanciaDientesLecheEs';
+import BlogPostGuiaHabitosDentalesNinosEs from './pages/BlogPostGuiaHabitosDentalesNinosEs';
+import BlogPostEnfermedadEnciasHoustonEs from './pages/BlogPostEnfermedadEnciasHoustonEs';
+import BlogPostTardeParaVolverDentistaEs from './pages/BlogPostTardeParaVolverDentistaEs';
+import BlogPostSeguridadDentalVeranoEs from './pages/BlogPostSeguridadDentalVeranoEs';
+
 // Spanish pages
 import HomeES from './pages/es/Home';
 import AboutES from './pages/es/About';
@@ -130,14 +214,6 @@ import ImperialValleyES from './pages/es/service-areas/ImperialValley';
 import SouthbrookES from './pages/es/service-areas/Southbrook';
 import ColonialHillsES from './pages/es/service-areas/ColonialHills';
 import GreenRidgeNorthES from './pages/es/service-areas/GreenRidgeNorth';
-
-// Temporary adapter: keeps the old /blog/<slug> address working until the
-// Spanish batch removes the dynamic blog routes. The template itself takes the
-// slug as a prop only.
-const LegacyBlogPostRoute = () => {
-  const { slug } = useParams();
-  return <BlogPostPage slug={slug} />;
-};
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -172,7 +248,6 @@ const AuthenticatedApp = () => {
         <Route path="/services/specials" element={<Specials />} />
         <Route path="/financing" element={<Financing />} />
         <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<LegacyBlogPostRoute />} />
         <Route path="/new-patients" element={<NewPatients />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/service-areas" element={<ServiceAreas />} />
@@ -277,7 +352,6 @@ const AuthenticatedApp = () => {
         <Route path="/es/financiacion" element={<FinancingES />} />
         <Route path="/es/nuevos-pacientes" element={<NewPatientsES />} />
         <Route path="/es/blog" element={<BlogES />} />
-        <Route path="/es/blog/:slug" element={<BlogPostPageES />} />
         <Route path="/es/contacto" element={<ContactES />} />
         <Route path="/es/areas-de-servicio" element={<ServiceAreasES />} />
         <Route path="/es/areas-de-servicio/greenspoint" element={<GreenspointES />} />
@@ -285,6 +359,90 @@ const AuthenticatedApp = () => {
         <Route path="/es/areas-de-servicio/southbrook" element={<SouthbrookES />} />
         <Route path="/es/areas-de-servicio/colonial-hills" element={<ColonialHillsES />} />
         <Route path="/es/areas-de-servicio/green-ridge-north" element={<GreenRidgeNorthES />} />
+
+        {/* Spanish blog posts at /es/<slug> */}
+        <Route path="/es/protectores-bucales-deportes-brackets" element={<BlogPostProtectoresBucalesDeportesBracketsEs />} />
+        <Route path="/es/diabetes-y-salud-bucal" element={<BlogPostDiabetesYSaludBucalEs />} />
+        <Route path="/es/erosion-dental-bebidas-acidas" element={<BlogPostErosionDentalBebidasAcidasEs />} />
+        <Route path="/es/tabaco-sin-humo-efectos-en-la-boca" element={<BlogPostTabacoSinHumoEfectosEnLaBocaEs />} />
+        <Route path="/es/piercings-bucales-riesgos" element={<BlogPostPiercingsBucalesRiesgosEs />} />
+        <Route path="/es/raspador-de-lengua-es-necesario" element={<BlogPostRaspadorDeLenguaEsNecesarioEs />} />
+        <Route path="/es/boca-seca-causas-y-alivio" element={<BlogPostBocaSecaCausasYAlivioEs />} />
+        <Route path="/es/sintomas-denticion-alivio-seguro" element={<BlogPostSintomasDenticionAlivioSeguroEs />} />
+        <Route path="/es/evitar-caries-durante-las-fiestas" element={<BlogPostEvitarCariesDuranteLasFiestasEs />} />
+        <Route path="/es/chicle-sin-azucar-xilitol-dientes" element={<BlogPostChicleSinAzucarXilitolDientesEs />} />
+        <Route path="/es/irrigador-dental-o-hilo-dental" element={<BlogPostIrrigadorDentalOHiloDentalEs />} />
+        <Route path="/es/protectores-nocturnos-bruxismo" element={<BlogPostProtectoresNocturnosBruxismoEs />} />
+        <Route path="/es/chupon-y-chuparse-el-dedo-dientes" element={<BlogPostChuponYChuparseElDedoDientesEs />} />
+        <Route path="/es/dolor-de-muelas-del-juicio" element={<BlogPostDolorDeMuelasDelJuicioEs />} />
+        <Route path="/es/afta-o-herpes-labial-diferencias" element={<BlogPostAftaOHerpesLabialDiferenciasEs />} />
+        <Route path="/es/encias-inflamadas-causas" element={<BlogPostEnciasInflamadasCausasEs />} />
+        <Route path="/es/sintomas-atm-dolor-de-mandibula" element={<BlogPostSintomasAtmDolorDeMandibulaEs />} />
+        <Route path="/es/mal-aliento-causas-y-soluciones" element={<BlogPostMalAlientoCausasYSolucionesEs />} />
+        <Route path="/es/dentaduras-vs-puentes-dentales" element={<BlogPostDentadurasVsPuentesDentalesEs />} />
+        <Route path="/es/primera-visita-dental-de-tu-hijo" element={<BlogPostPrimeraVisitaDentalDeTuHijoEs />} />
+        <Route path="/es/selladores-dentales-que-son" element={<BlogPostSelladoresDentalesQueSonEs />} />
+        <Route path="/es/bonding-dental-diente-astillado" element={<BlogPostBondingDentalDienteAstilladoEs />} />
+        <Route path="/es/diente-roto-o-astillado-que-hacer" element={<BlogPostDienteRotoOAstilladoQueHacerEs />} />
+        <Route path="/es/retenedores-despues-de-brackets" element={<BlogPostRetenedoresDespuesDeBracketsEs />} />
+        <Route path="/es/dientes-sensibles-causas-tratamiento" element={<BlogPostDientesSensiblesCausasTratamientoEs />} />
+        <Route path="/es/revision-cancer-oral-dentista" element={<BlogPostRevisionCancerOralDentistaEs />} />
+        <Route path="/es/guia-coronas-dentales" element={<BlogPostGuiaCoronasDentalesEs />} />
+        <Route path="/es/maximizar-beneficios-seguro-dental" element={<BlogPostMaximizarBeneficiosSeguroDentalEs />} />
+        <Route path="/es/entender-empastes-dentales-caries" element={<BlogPostEntenderEmpastesDentalesCariesEs />} />
+        <Route path="/es/odontologia-restaurativa-greenspoint" element={<BlogPostOdontologiaRestaurativaGreenspointEs />} />
+        <Route path="/es/odontologia-cosmetica-renueva-sonrisa" element={<BlogPostOdontologiaCosmeticaRenuevaSonrisaEs />} />
+        <Route path="/es/guias-ortodoncia-alinear-dientes" element={<BlogPostGuiasOrtodonciaAlinearDientesEs />} />
+        <Route path="/es/cuidado-dental-familiar-greenspoint" element={<BlogPostCuidadoDentalFamiliarGreenspointEs />} />
+        <Route path="/es/habitos-dentales-diarios" element={<BlogPostHabitosDentalesDiariosEs />} />
+        <Route path="/es/greenspoint-dental-norte-houston" element={<BlogPostGreenspointDentalNorteHoustonEs />} />
+        <Route path="/es/guia-visita-nuevo-paciente" element={<BlogPostGuiaVisitaNuevoPacienteEs />} />
+        <Route path="/es/revision-dental-antes-de-clases" element={<BlogPostRevisionDentalAntesDeClasesEs />} />
+        <Route path="/es/dieta-y-salud-dental" element={<BlogPostDietaYSaludDentalEs />} />
+        <Route path="/es/mitos-dentales-ninos-houston" element={<BlogPostMitosDentalesNinosHoustonEs />} />
+        <Route path="/es/teeth-whitening-professional-vs-store-es" element={<BlogPostTeethWhiteningProfessionalVsStoreEs />} />
+        <Route path="/es/cost-of-skipping-checkups-es" element={<BlogPostCostOfSkippingCheckupsEs />} />
+        <Route path="/es/overcome-dental-anxiety-es" element={<BlogPostOvercomeDentalAnxietyEs />} />
+        <Route path="/es/dental-veneers-guide-es" element={<BlogPostDentalVeneersGuideEs />} />
+        <Route path="/es/atencion-dental-sin-seguro" element={<BlogPostAtencionDentalSinSeguroEs />} />
+        <Route path="/es/braces-for-adults-es" element={<BlogPostBracesForAdultsEs />} />
+        <Route path="/es/dental-emergencies-what-to-do-es" element={<BlogPostDentalEmergenciesWhatToDoEs />} />
+        <Route path="/es/healthy-smile-social-life-es" element={<BlogPostHealthySmileSocialLifeEs />} />
+        <Route path="/es/understanding-dental-xrays-es" element={<BlogPostUnderstandingDentalXraysEs />} />
+        <Route path="/es/first-dental-visit-in-years-es" element={<BlogPostFirstDentalVisitInYearsEs />} />
+        <Route path="/es/dental-financing-guide-es" element={<BlogPostDentalFinancingGuideEs />} />
+        <Route path="/es/smile-job-interviews-es" element={<BlogPostSmileJobInterviewsEs />} />
+        <Route path="/es/bilingual-dental-care-importance-es" element={<BlogPostBilingualDentalCareImportanceEs />} />
+        <Route path="/es/root-canals-explained-es" element={<BlogPostRootCanalsExplainedEs />} />
+        <Route path="/es/maximize-dental-insurance-benefits-es" element={<BlogPostMaximizeDentalInsuranceBenefitsEs />} />
+        <Route path="/es/oral-health-overall-health-es" element={<BlogPostOralHealthOverallHealthEs />} />
+        <Route path="/es/dental-crowns-explained-es" element={<BlogPostDentalCrownsExplainedEs />} />
+        <Route path="/es/guia-transformacion-sonrisa" element={<BlogPostGuiaTransformacionSonrisaEs />} />
+        <Route path="/es/atencion-dental-mayores" element={<BlogPostAtencionDentalMayoresEs />} />
+        <Route path="/es/sonrisa-autoestima" element={<BlogPostSonrisaAutoestimaEs />} />
+        <Route path="/es/ahorrar-atencion-dental" element={<BlogPostAhorrarAtencionDentalEs />} />
+        <Route path="/es/enfermedad-encias-senales-prevencion" element={<BlogPostEnfermedadEnciasSenalesPrevencionEs />} />
+        <Route path="/es/cuidado-dental-embarazo" element={<BlogPostCuidadoDentalEmbarazoEs />} />
+        <Route path="/es/invisalign-vs-brackets" element={<BlogPostInvisalignVsBracketsEs />} />
+        <Route path="/es/fumar-afecta-dientes" element={<BlogPostFumarAfectaDientesEs />} />
+        <Route path="/es/por-que-colmillos-amarillos" element={<BlogPostPorQueColmillosAmarillosEs />} />
+        <Route path="/es/bebidas-boca-fresca" element={<BlogPostBebidasBocaFrescaEs />} />
+        <Route path="/es/luz-azul-dentista" element={<BlogPostLuzAzulDentistaEs />} />
+        <Route path="/es/habitos-parafuncionales" element={<BlogPostHabitosParafuncionalesEs />} />
+        <Route path="/es/necesitas-cepillo-electrico" element={<BlogPostNecesitasCepilloElectricoEs />} />
+        <Route path="/es/masticar-mejora-salud-dental" element={<BlogPostMasticarMejoraSaludDentalEs />} />
+        <Route path="/es/vapeo-dientes-encias" element={<BlogPostVapeoDientesEnciasEs />} />
+        <Route path="/es/como-dana-la-caries-dientes" element={<BlogPostComoDanaLaCariesDientesEs />} />
+        <Route path="/es/arreglar-diente-torcido" element={<BlogPostArreglarDienteTorcidoEs />} />
+        <Route path="/es/que-hacer-encias-recedidas" element={<BlogPostQueHacerEnciasRecedidasEs />} />
+        <Route path="/es/lisp-vs-empuje-lingual" element={<BlogPostLispVsEmpujeLingualEs />} />
+        <Route path="/es/que-comer-despues-procedimientos-dentales" element={<BlogPostQueComerDespuesProcedimientosDentalesEs />} />
+        <Route path="/es/implantes-vs-dentaduras" element={<BlogPostImplantesVsDentadurasEs />} />
+        <Route path="/es/importancia-dientes-leche" element={<BlogPostImportanciaDientesLecheEs />} />
+        <Route path="/es/guia-habitos-dentales-ninos" element={<BlogPostGuiaHabitosDentalesNinosEs />} />
+        <Route path="/es/enfermedad-encias-houston" element={<BlogPostEnfermedadEnciasHoustonEs />} />
+        <Route path="/es/tarde-para-volver-dentista" element={<BlogPostTardeParaVolverDentistaEs />} />
+        <Route path="/es/seguridad-dental-verano" element={<BlogPostSeguridadDentalVeranoEs />} />
 
         <Route path="*" element={<PageNotFound />} />
       </Route>

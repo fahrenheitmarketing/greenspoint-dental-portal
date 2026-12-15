@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { CheckCircle, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import ServiceArticles from '@/components/services/ServiceArticles';
 
 const services = [
   { title: 'Zoom! Blanqueamiento de Dientes', description: 'Un tratamiento de blanqueamiento seguro, rápido y profesional que puede iluminar tu sonrisa varios tonos en una sola visita. Perfecto para un impulso de confianza antes de un evento especial, una entrevista de trabajo, o simplemente porque te lo mereces.' },
@@ -76,6 +77,8 @@ export default function CosmeticDentistryES() {
           </Accordion>
         </div>
       </section>
+
+      <ServiceArticles serviceKey="cosmetic" lang="es" />
 
       <section className="py-16 bg-background">
         <div className="max-w-3xl mx-auto px-4 text-center">

@@ -10,7 +10,8 @@ import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { isPostLive } from '@/lib/blogVisibility';
+import { isPostVisible } from '@/lib/blogVisibility';
+import { postPath } from '@/lib/postPaths';
 
 const categoryLabels = {
   'general-dentistry': 'Odontología General',
@@ -54,7 +55,7 @@ export default function BlogES() {
       title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       excerpt.toLowerCase().includes(searchQuery.toLowerCase());
     const hasSpanishContent = !!(post.title_es || post.content_es);
-    return matchesCategory && matchesSearch && isPostLive(post) && hasSpanishContent;
+    return matchesCategory && matchesSearch && isPostVisible(post) && hasSpanishContent;
   });
 
   const displayed = filtered.slice(0, displayCount);
@@ -154,7 +155,7 @@ export default function BlogES() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(i * 0.05, 0.5) }}
                   >
-                    <Link to={`/es/blog/${post.slug}`} className="group block h-full">
+                    <Link to={postPath(post, 'es')} className="group block h-full">
                       <div className="h-full rounded-2xl border border-border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">
                         {post.image_url && (
                           <div className="aspect-video overflow-hidden">

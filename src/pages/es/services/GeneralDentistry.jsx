@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { CheckCircle, Heart, Globe, Shield } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import ServiceArticles from '@/components/services/ServiceArticles';
 
 const services = [
   { title: 'Limpiezas Profesionales', description: 'Removemos la acumulación de placa y sarro que tu cepillo de dientes no puede alcanzar. Una limpieza profesional dos veces al año mantiene tus dientes y encías saludables y ayuda a prevenir problemas más serios.' },
@@ -72,6 +73,8 @@ export default function GeneralDentistryES() {
           </Accordion>
         </div>
       </section>
+
+      <ServiceArticles serviceKey="general" lang="es" />
 
       <section className="py-16 bg-background">
         <div className="max-w-3xl mx-auto px-4 text-center">

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { CheckCircle, DollarSign } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import ServiceArticles from '@/components/services/ServiceArticles';
 
 const treatments = [
   { title: 'Aparatos Metálicos Tradicionales', description: "La opción más efectiva y asequible para problemas de alineación complejos. Los aparatos metálicos de hoy son más pequeños y cómodos que nunca. Excelentes para niños, adolescentes y adultos.", price: '$4,235 – $6,500' },
@@ -80,6 +81,8 @@ export default function OrthodonticsES() {
           </Accordion>
         </div>
       </section>
+
+      <ServiceArticles serviceKey="orthodontics" lang="es" />
 
       <section className="py-16 bg-background">
         <div className="max-w-3xl mx-auto px-4 text-center">

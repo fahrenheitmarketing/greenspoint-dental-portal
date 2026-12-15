@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { CheckCircle, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import ServiceArticles from '@/components/services/ServiceArticles';
 
 const services = [
   { title: 'Coronas', description: 'Una corona es una tapa en forma de diente que cubre un diente dañado o debilitado. Las coronas restauran la fuerza, función y apariencia. Usamos coronas de porcelana que se ven y se sienten completamente naturales.' },
@@ -74,6 +75,8 @@ export default function RestorativeDentistryES() {
           </Accordion>
         </div>
       </section>
+
+      <ServiceArticles serviceKey="restorative" lang="es" />
 
       <section className="py-16 bg-background">
         <div className="max-w-3xl mx-auto px-4 text-center">

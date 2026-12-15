@@ -1,6 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { postPath } from '@/lib/postPaths';
 
+// Both directions resolve through the record's translation_slug:
+// English post -> /es/<translation_slug>, Spanish post -> /<translation_slug>.
 export default function LanguageSwitcher({ currentLang, translationSlug }) {
   if (!translationSlug) return null;
 
@@ -25,7 +28,7 @@ export default function LanguageSwitcher({ currentLang, translationSlug }) {
             </span>
           ) : (
             <Link
-              to={`/blog/${translationSlug}`}
+              to={postPath(translationSlug, 'en')}
               lang="en-US"
               hrefLang="en-US"
               className="px-3 py-1 rounded-md text-foreground font-medium hover:bg-muted transition-colors"
@@ -45,7 +48,7 @@ export default function LanguageSwitcher({ currentLang, translationSlug }) {
             </span>
           ) : (
             <Link
-              to={`/es/blog/${translationSlug}`}
+              to={postPath(translationSlug, 'es')}
               lang="es-MX"
               hrefLang="es-MX"
               className="px-3 py-1 rounded-md text-foreground font-medium hover:bg-muted transition-colors"

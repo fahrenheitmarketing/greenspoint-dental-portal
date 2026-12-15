@@ -9,9 +9,13 @@ import { ArrowLeft, Clock, User, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import ReactMarkdown from 'react-markdown';
-import { isPostLive } from '@/lib/blogVisibility';
+import { isPostLive, isPostRetired } from '@/lib/blogVisibility';
+import { postBreadcrumbs } from '@/lib/serviceHubs';
+import { Breadcrumbs } from '@/components/service-areas/greenspoint/Breadcrumbs';
 import LanguageSwitcher from '@/components/blog/LanguageSwitcher';
+import PostHubSection from '@/components/blog/PostHubSection';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
+import InternalLinkHubES from '@/components/seo/InternalLinkHubES';
 
 const categoryLabels = {
   'general-dentistry': 'Odontología General',
@@ -26,15 +30,13 @@ const categoryLabels = {
   'affordable-dentistry': 'Odontología Asequible',
 };
 
-export default function BlogPostPageES() {
-  const slug = window.location.pathname.split('/es/blog/')[1];
-
+export default function BlogPostPageES({ slug }) {
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ['blogPostES', slug],
     queryFn: () => base44.entities.BlogPost.filter({ slug }),
   });
 
-  const post = posts.find(isPostLive);
+  const post = posts.find(candidate => isPostLive(candidate) && !isPostRetired(candidate));
 
   if (isLoading) {
     return (
@@ -60,7 +62,6 @@ export default function BlogPostPageES() {
         <Link to="/es/blog">
           <Button className="bg-primary hover:bg-primary/90 rounded-full px-8">Volver al Blog</Button>
         </Link>
-
       </div>
     );
   }
@@ -77,8 +78,10 @@ export default function BlogPostPageES() {
       {/* Header */}
       <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-12 md:py-16">
         <div className="max-w-3xl mx-auto px-4">
+          <div className="mb-6">
+            <Breadcrumbs items={postBreadcrumbs(post, title, 'es')} />
+          </div>
           <Link to="/es/blog" className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:underline mb-4">
-
             <ArrowLeft className="w-4 h-4" />
             Volver al Blog
           </Link>
@@ -131,6 +134,15 @@ export default function BlogPostPageES() {
           <InlineAreaLinks lang="es" />
         </div>
       </section>
+
+      <PostHubSection post={post} lang="es" />
+
+      <InternalLinkHubES
+        currentPath={`/es/${post.slug}`}
+        title="Sigue Explorando"
+        intro="Conoce los tratamientos detrás de este artículo, los vecindarios que servimos y más guías de nuestro equipo."
+        showResources={false}
+      />
 
       {/* Language switcher */}
       <LanguageSwitcher currentLang="es" translationSlug={post.translation_slug} />

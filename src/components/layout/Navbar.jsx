@@ -3,6 +3,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Phone, Globe, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
+import { isPostLive, isPostRetired } from '@/lib/blogVisibility';
 
 const LOGO_URL = "https://media.base44.com/images/public/user_696032597527e77c90fca3ba/15765cb4d_image.png";
 
@@ -81,13 +84,28 @@ const esToEnMap = {
   '/es/areas-de-servicio/green-ridge-north': '/service-areas/green-ridge-north',
 };
 
+const EN_STATIC_PATHS = new Set(Object.keys(routeMap.en));
+const ES_STATIC_PATHS = new Set(Object.values(routeMap.es));
+
 function toEnPath(path) {
   // Strip trailing slash for matching
   const clean = path.replace(/\/$/, '') || '/';
   if (esToEnMap[clean]) return esToEnMap[clean];
-  // Blog post pages
-  if (clean.startsWith('/es/blog/')) return clean.replace('/es/blog/', '/blog/');
   return '/';
+}
+
+// Posts sit at one root segment in English (/<slug>) and under /es/ in Spanish
+// (/es/<slug>). Anything else is a static page handled by the maps above.
+function postFromPath(path) {
+  const clean = path.replace(/\/$/, '') || '/';
+  if (clean.startsWith('/es/')) {
+    const rest = clean.slice(4);
+    if (rest && !rest.includes('/') && !ES_STATIC_PATHS.has(clean)) return { slug: rest, lang: 'es' };
+    return null;
+  }
+  const rest = clean.slice(1);
+  if (rest && !rest.includes('/') && !EN_STATIC_PATHS.has(clean)) return { slug: rest, lang: 'en' };
+  return null;
 }
 
 export default function Navbar() {
@@ -97,15 +115,33 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const isSpanish = location.pathname.startsWith('/es');
-  const enPath = toEnPath(location.pathname);
+  const post = postFromPath(location.pathname);
+
+  // On a post page, look up its pair so both directions follow translation_slug.
+  const { data: navPosts = [] } = useQuery({
+    queryKey: ['navPostTranslation', post ? post.slug : null],
+    queryFn: () => base44.entities.BlogPost.filter({ slug: post.slug }),
+    enabled: !!post,
+  });
+  const navPost = post ? navPosts.find((p) => isPostLive(p) && !isPostRetired(p)) : null;
+  const translationSlug = navPost ? navPost.translation_slug : null;
+
+  const enPath = post && post.lang === 'en' ? location.pathname.replace(/\/$/, '') : toEnPath(location.pathname);
 
   const handleLanguageSwitch = (lang) => {
     if (lang === 'es') {
-      const esPath = routeMap.es[enPath] || '/es';
-      navigate(esPath);
-    } else {
-      navigate(enPath || '/');
+      if (post && post.lang === 'en') {
+        navigate(translationSlug ? `/es/${translationSlug}` : '/es/blog');
+        return;
+      }
+      navigate(routeMap.es[enPath] || '/es');
+      return;
     }
+    if (post && post.lang === 'es') {
+      navigate(translationSlug ? `/${translationSlug}` : '/blog');
+      return;
+    }
+    navigate(enPath || '/');
   };
 
   const navLinks = isSpanish
