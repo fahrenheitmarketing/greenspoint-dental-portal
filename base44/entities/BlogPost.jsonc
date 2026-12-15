@@ -72,6 +72,48 @@
       "type": "string",
       "format": "date-time",
       "description": "Custom publication date for sorting and display"
+    },
+    "service": {
+      "type": "string",
+      "description": "Service hub this post belongs to. Required for every live post; left empty only on retired records and on the scheduled pairs still awaiting assignment",
+      "enum": [
+        "general",
+        "cosmetic",
+        "restorative",
+        "orthodontics"
+      ],
+      "enumColors": [
+        "blue",
+        "pink",
+        "purple",
+        "green"
+      ]
+    },
+    "sub_service": {
+      "type": "string",
+      "description": "Optional sub-service hub. Falls back to the service hub until that sub-service page is built",
+      "enum": [
+        "dental-implants",
+        "gum-disease-treatment",
+        "teeth-whitening",
+        "invisalign",
+        "emergency-dentistry",
+        "sedation-dentistry",
+        "pediatric-dentistry"
+      ],
+      "enumColors": [
+        "purple",
+        "red",
+        "pink",
+        "yellow",
+        "red",
+        "gray",
+        "green"
+      ]
+    },
+    "merged_into": {
+      "type": "string",
+      "description": "Slug of the post this record was merged into. Retired posts are excluded from indexes, related posts, hub lists and wrapper pages"
     }
   },
   "required": [
