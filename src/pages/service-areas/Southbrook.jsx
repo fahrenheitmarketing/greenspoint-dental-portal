@@ -238,7 +238,7 @@ export default function Southbrook() {
       </section>
 
       <InternalLinkHub
-        currentPath="/service-areas/southbrook/"
+        currentPath="/service-areas/southbrook"
         areaName="Southbrook"
         intro="From our Greenspoint office, Southbrook patients reach cleanings, crowns, dentures and root canals in a five minute drive. Here is where to look next."
       />

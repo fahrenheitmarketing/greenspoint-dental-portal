@@ -207,7 +207,7 @@ export default function ColonialHills() {
       </section>
 
       <InternalLinkHub
-        currentPath="/service-areas/colonial-hills/"
+        currentPath="/service-areas/colonial-hills"
         areaName="Colonial Hills"
         intro="Colonial Hills families book cleanings, fillings, braces, mouthguards and whitening at our Greenspoint office. Explore the treatments we offer, or find the neighborhood page closest to you."
       />

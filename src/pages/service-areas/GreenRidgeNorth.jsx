@@ -264,7 +264,7 @@ export default function GreenRidgeNorth() {
       </section>
 
       <InternalLinkHub
-        currentPath="/service-areas/green-ridge-north/"
+        currentPath="/service-areas/green-ridge-north"
         areaName="Green Ridge North"
         intro="Green Ridge North patients come to our Greenspoint office for veneers, whitening, aligners and the general dentistry that keeps a new smile healthy. Explore the treatments we offer, or find the neighborhood page closest to you."
       />

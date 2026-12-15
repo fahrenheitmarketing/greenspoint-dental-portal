@@ -9,25 +9,25 @@ const BLOCKS = [
     title: 'Checkups and cleanings',
     text: 'Regular exams and cleanings to keep small problems small.',
     label: 'General dentistry in Greenspoint',
-    path: '/services/general/',
+    path: '/services/general',
   },
   {
     title: 'Fillings, crowns and repairs',
     text: 'Care for cavities, worn teeth and broken teeth.',
     label: 'Restorative dentistry',
-    path: '/services/restorative/',
+    path: '/services/restorative',
   },
   {
     title: 'Smile care',
     text: 'Whitening and veneers for a smile you feel good about.',
     label: 'Cosmetic dentistry',
-    path: '/services/cosmetic/',
+    path: '/services/cosmetic',
   },
   {
     title: 'Braces',
     text: 'Orthodontic care for kids and adults.',
     label: 'Orthodontics',
-    path: '/services/orthodontics/',
+    path: '/services/orthodontics',
   },
 ];
 

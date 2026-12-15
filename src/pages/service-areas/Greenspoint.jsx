@@ -48,7 +48,7 @@ export default function Greenspoint() {
       <NearbyAreas />
       <GreenspointFaq />
       <InternalLinkHub
-        currentPath="/service-areas/greenspoint/"
+        currentPath="/service-areas/greenspoint"
         areaName="Greenspoint"
         title="Dental Services at Our Greenspoint Office"
         intro="Everything from routine cleanings to full smile restoration happens under one roof on Greenspoint Drive. Here is where to start."

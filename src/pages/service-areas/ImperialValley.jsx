@@ -259,7 +259,7 @@ export default function ImperialValley() {
       </section>
 
       <InternalLinkHub
-        currentPath="/service-areas/imperial-valley/"
+        currentPath="/service-areas/imperial-valley"
         areaName="Imperial Valley"
         intro="Patients along Imperial Valley Drive come to our Greenspoint office for cleanings, crowns, whitening and braces. Explore the treatments we offer, or find the neighborhood page closest to you."
       />

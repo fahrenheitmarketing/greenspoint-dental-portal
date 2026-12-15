@@ -5,7 +5,7 @@ import CallLink from './CallLink';
 
 const BREADCRUMBS = [
   { label: 'Home', path: '/' },
-  { label: 'Service Areas', path: '/service-areas/' },
+  { label: 'Service Areas', path: '/service-areas' },
   { label: 'Greenspoint' },
 ];
 
