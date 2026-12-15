@@ -5,6 +5,7 @@ import { CheckCircle, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import InternalLinkHub from '@/components/seo/InternalLinkHub';
+import ServiceArticles from '@/components/services/ServiceArticles';
 
 const services = [
   {
@@ -124,6 +125,8 @@ export default function CosmeticDentistry() {
       </section>
 
       <InternalLinkHub currentPath="/services/cosmetic" />
+
+      <ServiceArticles serviceKey="cosmetic" lang="en" />
 
       <section className="py-16 bg-background">
         <div className="max-w-3xl mx-auto px-4 text-center">

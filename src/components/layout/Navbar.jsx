@@ -34,7 +34,7 @@ const routeMap = {
     '/blog': '/es/blog',
     '/new-patients': '/es/nuevos-pacientes',
     '/contact': '/es/contacto',
-    '/service-areas': '/service-areas',
+    '/service-areas': '/es/areas-de-servicio',
     '/es': '/es',
     '/es/acerca': '/es/acerca',
     '/es/servicios': '/es/servicios',

@@ -5,6 +5,7 @@ import { CheckCircle, Heart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import InternalLinkHub from '@/components/seo/InternalLinkHub';
+import ServiceArticles from '@/components/services/ServiceArticles';
 import SmileSimulator from '@/components/services/SmileSimulator';
 
 const services = [
@@ -118,6 +119,8 @@ export default function RestorativeDentistry() {
       </section>
 
       <InternalLinkHub currentPath="/services/restorative" />
+
+      <ServiceArticles serviceKey="restorative" lang="en" />
 
       <section className="py-16 bg-background">
         <div className="max-w-3xl mx-auto px-4 text-center">

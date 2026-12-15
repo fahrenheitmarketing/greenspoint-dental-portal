@@ -9,7 +9,9 @@ import { BookOpen, Search, Calendar } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { motion } from 'framer-motion';
 import { format } from 'date-fns';
-import { isPostLive } from '@/lib/blogVisibility';
+import { isPostVisible } from '@/lib/blogVisibility';
+import { SERVICES, SERVICE_KEYS } from '@/lib/serviceHubs';
+import { postPath } from '@/lib/postPaths';
 
 const categoryLabels = {
   'general-dentistry': 'General Dentistry',
@@ -36,7 +38,7 @@ const categoryColors = {
 };
 
 export default function Blog() {
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeService, setActiveService] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [displayCount, setDisplayCount] = useState(12);
 
@@ -46,12 +48,12 @@ export default function Blog() {
   });
 
   const filtered = posts.filter(post => {
-    const matchesCategory = activeCategory === 'all' || post.category === activeCategory;
+    const matchesService = activeService === 'all' || post.service === activeService;
     const matchesSearch = !searchQuery || 
       post.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.excerpt?.toLowerCase().includes(searchQuery.toLowerCase());
     const isEnglishPost = !post.title_es && !post.content_es;
-    return matchesCategory && matchesSearch && isPostLive(post) && isEnglishPost;
+    return matchesService && matchesSearch && isPostVisible(post) && isEnglishPost;
   });
 
   const displayed = filtered.slice(0, displayCount);
@@ -89,22 +91,22 @@ export default function Blog() {
           <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <div className="flex flex-wrap gap-2">
               <button
-                onClick={() => setActiveCategory('all')}
+                onClick={() => setActiveService('all')}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                  activeCategory === 'all' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
+                  activeService === 'all' ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
                 }`}
               >
                 All Posts
               </button>
-              {Object.entries(categoryLabels).map(([key, label]) => (
+              {SERVICE_KEYS.map((key) => (
                 <button
                   key={key}
-                  onClick={() => setActiveCategory(key)}
+                  onClick={() => setActiveService(key)}
                   className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                    activeCategory === key ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
+                    activeService === key ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'
                   }`}
                 >
-                  {label}
+                  {SERVICES[key].name}
                 </button>
               ))}
             </div>
@@ -152,7 +154,7 @@ export default function Blog() {
                     transition={{ delay: Math.min(i * 0.05, 0.5) }}
                   >
                     <Link
-                      to={`/blog/${post.slug}`}
+                      to={postPath(post, 'en')}
                       className="group block h-full"
                     >
                       <div className="h-full rounded-2xl border border-border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">

@@ -7,10 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, Clock, User, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
-import { isPostLive } from '@/lib/blogVisibility';
+import { isPostLive, isPostRetired } from '@/lib/blogVisibility';
 import ReactMarkdown from 'react-markdown';
 import LanguageSwitcher from '@/components/blog/LanguageSwitcher';
+import PostHubSection from '@/components/blog/PostHubSection';
 import { serviceLinks } from '@/lib/serviceLinks';
+import { postBreadcrumbs } from '@/lib/serviceHubs';
+import { Breadcrumbs } from '@/components/service-areas/greenspoint/Breadcrumbs';
 import InternalLinkHub from '@/components/seo/InternalLinkHub';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
 
@@ -81,16 +84,13 @@ const ParagraphWithLinks = ({ children }) => {
   );
 };
 
-export default function BlogPostPage() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const slug = window.location.pathname.split('/blog/')[1];
-
+export default function BlogPostPage({ slug }) {
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ['blogPost', slug],
     queryFn: () => base44.entities.BlogPost.filter({ slug }),
   });
 
-  const post = posts.find(isPostLive);
+  const post = posts.find(candidate => isPostLive(candidate) && !isPostRetired(candidate));
 
   if (isLoading) {
     return (
@@ -125,6 +125,9 @@ export default function BlogPostPage() {
       {/* Header */}
       <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-12 md:py-16">
         <div className="max-w-3xl mx-auto px-4">
+          <div className="mb-6">
+            <Breadcrumbs items={postBreadcrumbs(post, post.title, 'en')} />
+          </div>
           <Link to="/blog" className="inline-flex items-center gap-2 text-primary text-sm font-medium hover:underline mb-4">
             <ArrowLeft className="w-4 h-4" />
             Back to Blog
@@ -180,8 +183,10 @@ export default function BlogPostPage() {
         </div>
       </section>
 
+      <PostHubSection post={post} lang="en" />
+
       <InternalLinkHub
-        currentPath={`/blog/${post.slug}`}
+        currentPath={`/${post.slug}`}
         title="Keep Exploring"
         intro="See the treatments behind this article, the neighborhoods we serve, and more guides from our team."
         showResources={false}
