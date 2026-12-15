@@ -174,9 +174,9 @@ export default function Footer() {
                   Política de Privacidad
                 </Link>
               ) : (
-                <a href="https://greenspointdental.com/privacy-policy/" className="hover:text-secondary transition-colors">
+                <Link to="/privacy-policy" className="hover:text-secondary transition-colors">
                   Privacy Policy
-                </a>
+                </Link>
               )}
               <span aria-hidden="true" className="hidden sm:inline text-background/20">|</span>
               {isSpanish ? (
@@ -184,9 +184,9 @@ export default function Footer() {
                   Términos de Servicio
                 </Link>
               ) : (
-                <a href="https://greenspointdental.com/terms-of-service/" className="hover:text-secondary transition-colors">
+                <Link to="/terms-of-service" className="hover:text-secondary transition-colors">
                   Terms of Service
-                </a>
+                </Link>
               )}
             </div>
           </div>

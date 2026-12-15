@@ -20,6 +20,8 @@ import Blog from './pages/Blog';
 import BlogPostPage from './pages/BlogPost';
 import NewPatients from './pages/NewPatients';
 import Contact from './pages/Contact';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
 import ServiceAreas from './pages/ServiceAreas';
 import ServiceAreasGreenspoint from './pages/service-areas/Greenspoint';
 import ImperialValley from './pages/service-areas/ImperialValley';
@@ -253,6 +255,8 @@ const AuthenticatedApp = () => {
         <Route path="/blog" element={<Blog />} />
         <Route path="/new-patients" element={<NewPatients />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-service" element={<TermsOfService />} />
         <Route path="/service-areas" element={<ServiceAreas />} />
         <Route path="/service-areas/greenspoint" element={<ServiceAreasGreenspoint />} />
         <Route path="/service-areas/imperial-valley" element={<ImperialValley />} />
