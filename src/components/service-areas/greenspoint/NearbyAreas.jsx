@@ -29,7 +29,7 @@ export default function NearbyAreas() {
         </ul>
 
         <p className="mt-6 font-body text-sm">
-          <Link to="/service-areas/" className={LINK_CLASS}>
+          <Link to="/service-areas" className={LINK_CLASS}>
             See all areas we serve
           </Link>
         </p>

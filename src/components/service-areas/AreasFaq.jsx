@@ -18,23 +18,23 @@ export default function AreasFaq() {
             </h3>
             <p className="font-body text-sm leading-relaxed text-muted-foreground">
               Our home office is in{' '}
-              <Link to="/service-areas/greenspoint/" className={LINK_CLASS}>
+              <Link to="/service-areas/greenspoint" className={LINK_CLASS}>
                 Greenspoint
               </Link>
               , ZIP 77060. We also welcome patients from{' '}
-              <Link to="/service-areas/imperial-valley/" className={LINK_CLASS}>
+              <Link to="/service-areas/imperial-valley" className={LINK_CLASS}>
                 Imperial Valley
               </Link>
               ,{' '}
-              <Link to="/service-areas/southbrook/" className={LINK_CLASS}>
+              <Link to="/service-areas/southbrook" className={LINK_CLASS}>
                 Southbrook
               </Link>
               ,{' '}
-              <Link to="/service-areas/colonial-hills/" className={LINK_CLASS}>
+              <Link to="/service-areas/colonial-hills" className={LINK_CLASS}>
                 Colonial Hills
               </Link>{' '}
               and{' '}
-              <Link to="/service-areas/green-ridge-north/" className={LINK_CLASS}>
+              <Link to="/service-areas/green-ridge-north" className={LINK_CLASS}>
                 Green Ridge North
               </Link>
               .

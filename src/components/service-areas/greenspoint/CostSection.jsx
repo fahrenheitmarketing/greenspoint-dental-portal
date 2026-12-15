@@ -19,7 +19,7 @@ export default function CostSection() {
             <p className="mb-3 font-body text-sm leading-relaxed text-muted-foreground">
               Comprehensive exam, full X-rays and a professional cleaning. No hidden costs.
             </p>
-            <Link to="/services/specials/" className={`font-body text-sm ${LINK_CLASS}`}>
+            <Link to="/services/specials" className={`font-body text-sm ${LINK_CLASS}`}>
               See all specials
             </Link>
           </div>
@@ -29,7 +29,7 @@ export default function CostSection() {
             <p className="mb-3 font-body text-sm leading-relaxed text-muted-foreground">
               A quick checkup if it has been a while since you saw a dentist. No surprises.
             </p>
-            <Link to="/services/specials/" className={`font-body text-sm ${LINK_CLASS}`}>
+            <Link to="/services/specials" className={`font-body text-sm ${LINK_CLASS}`}>
               See all specials
             </Link>
           </div>
@@ -39,7 +39,7 @@ export default function CostSection() {
           We accept most insurance plans, including Aetna, Anthem, Blue Cross, Cigna, Guardian,
           Humana Dental, MetLife, United Healthcare and United Concordia. Please call{' '}
           <CallLink /> to confirm your plan before your visit.{' '}
-          <Link to="/financing/" className={LINK_CLASS}>
+          <Link to="/financing" className={LINK_CLASS}>
             Insurance and financing details
           </Link>
         </p>

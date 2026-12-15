@@ -164,7 +164,7 @@ export default function PrivacyPolicy() {
             <SectionHeading>Contact us</SectionHeading>
             <Paragraph>Greenspoint Dental</Paragraph>
             <Paragraph>12523 Greenspoint Drive, Houston, TX 77060</Paragraph>
-            <Paragraph>Phone: 281-876-2278</Paragraph>
+            <Paragraph>Phone: <a href="tel:+12818239987" className="text-primary hover:underline">(281) 823-9987</a></Paragraph>
             <Paragraph>
               Email:{' '}
               <a href="mailto:insurance@greenspointdental.com" className="text-primary hover:underline">

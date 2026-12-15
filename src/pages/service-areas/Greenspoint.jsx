@@ -24,13 +24,13 @@ const BREADCRUMB_SCHEMA = {
       '@type': 'ListItem',
       position: 2,
       name: 'Service Areas',
-      item: 'https://greenspointdental.com/service-areas/',
+      item: 'https://greenspointdental.com/service-areas',
     },
     {
       '@type': 'ListItem',
       position: 3,
       name: 'Greenspoint',
-      item: 'https://greenspointdental.com/service-areas/greenspoint/',
+      item: 'https://greenspointdental.com/service-areas/greenspoint',
     },
   ],
 };

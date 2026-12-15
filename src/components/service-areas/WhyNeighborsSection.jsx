@@ -18,13 +18,13 @@ export default function WhyNeighborsSection() {
             <h3 className="mb-2 font-heading text-lg text-foreground">Affordable</h3>
             <p className="mb-3 font-body text-sm leading-relaxed text-muted-foreground">
               New patients pay $99 for a comprehensive exam, full X-rays and a professional cleaning.{' '}
-              <Link to="/services/specials/" className={LINK_CLASS}>
+              <Link to="/services/specials" className={LINK_CLASS}>
                 See our specials
               </Link>
             </p>
             <p className="font-body text-sm leading-relaxed text-muted-foreground">
               We accept most insurance plans, so call to confirm yours. We also offer payment plans.{' '}
-              <Link to="/financing/" className={LINK_CLASS}>
+              <Link to="/financing" className={LINK_CLASS}>
                 Financing options
               </Link>
             </p>

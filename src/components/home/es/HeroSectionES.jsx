@@ -29,12 +29,12 @@ export default function HeroSectionES() {
               <Link to="/es/contacto">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-8 text-base font-semibold">Programa Tu Visita</Button>
               </Link>
-              <span>
-                <Button size="lg" variant="outline" className="rounded-full px-8 text-base font-semibold border-primary/30 text-primary pointer-events-none">
+              <a href="tel:+12818239987">
+                <Button size="lg" variant="outline" className="rounded-full px-8 text-base font-semibold border-primary/30 text-primary">
                   <Phone className="w-4 h-4 mr-2" />
                   (281) 823-9987
                 </Button>
-              </span>
+              </a>
             </div>
             <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
               <div className="flex items-center gap-1.5">

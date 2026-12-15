@@ -24,7 +24,7 @@ export default function Footer() {
         { label: 'Financing', path: '/financing' },
         { label: 'New Patients', path: '/new-patients' },
         { label: 'Blog', path: '/blog' },
-        { label: 'Service Areas', path: '/service-areas/' },
+        { label: 'Service Areas', path: '/service-areas' },
         { label: 'Contact', path: '/contact' },
       ];
 

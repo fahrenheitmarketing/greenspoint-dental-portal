@@ -307,7 +307,7 @@ export default function TermsOfServiceES() {
             <SectionHeading>17. Información de Contacto</SectionHeading>
             <Paragraph>Greenspoint Dental</Paragraph>
             <Paragraph>Sitio Web: www.greenspointdental.com</Paragraph>
-            <Paragraph>Teléfono: 281-876-2278</Paragraph>
+            <Paragraph>Teléfono: <a href="tel:+12818239987" className="text-primary hover:underline">(281) 823-9987</a></Paragraph>
             <Paragraph>Dirección: 12523 Greenspoint Drive, Houston, TX 77060</Paragraph>
           </div>
         </div>
@@ -318,7 +318,7 @@ export default function TermsOfServiceES() {
         <div className="max-w-3xl mx-auto px-4 text-center">
           <h2 className="font-heading text-3xl text-foreground mb-4">¿Preguntas sobre estos términos?</h2>
           <p className="text-muted-foreground mb-8">
-            Envíe un correo a insurance@greenspointdental.com o llame al 281-876-2278.
+            Envíe un correo a insurance@greenspointdental.com o llame al <a href="tel:+12818239987" className="text-primary hover:underline">(281) 823-9987</a>.
           </p>
           <a href="mailto:insurance@greenspointdental.com">
             <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full px-8 font-semibold">

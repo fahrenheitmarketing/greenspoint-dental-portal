@@ -29,7 +29,7 @@ export default function GreenspointFaq() {
             <p className="font-body text-sm leading-relaxed text-muted-foreground">
               No. We start where you are and explain your options in plain language. Many of our
               patients have been away for a long time.{' '}
-              <Link to="/blog/" className={LINK_CLASS}>
+              <Link to="/blog" className={LINK_CLASS}>
                 Read: Is It Too Late to Go Back to the Dentist?
               </Link>
             </p>
@@ -57,7 +57,7 @@ export default function GreenspointFaq() {
             <p className="font-body text-sm leading-relaxed text-muted-foreground">
               We accept most plans. Please call <CallLink /> to confirm yours. If you do not have
               insurance, ask us about payment plans and financing.{' '}
-              <Link to="/financing/" className={LINK_CLASS}>
+              <Link to="/financing" className={LINK_CLASS}>
                 Financing
               </Link>
             </p>
@@ -68,7 +68,7 @@ export default function GreenspointFaq() {
             <p className="font-body text-sm leading-relaxed text-muted-foreground">
               Yes. We care for the whole family. Contact our office and we will help you plan the
               first visit.{' '}
-              <Link to="/blog/" className={LINK_CLASS}>
+              <Link to="/blog" className={LINK_CLASS}>
                 Read: Common Myths About Kids' Dental Care
               </Link>
             </p>

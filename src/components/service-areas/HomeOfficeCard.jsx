@@ -18,7 +18,7 @@ export default function HomeOfficeCard() {
             Our office is right in Greenspoint, with free, easy parking at the door.
           </p>
           <Link
-            to="/service-areas/greenspoint/"
+            to="/service-areas/greenspoint"
             className="inline-flex items-center gap-1.5 rounded font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             See our Greenspoint office

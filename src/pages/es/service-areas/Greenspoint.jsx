@@ -107,18 +107,18 @@ const BREADCRUMB_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://greenspointdental.com/es/' },
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://greenspointdental.com/es' },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'Áreas de Servicio',
-      item: 'https://greenspointdental.com/es/areas-de-servicio/',
+      item: 'https://greenspointdental.com/es/areas-de-servicio',
     },
     {
       '@type': 'ListItem',
       position: 3,
       name: 'Greenspoint',
-      item: 'https://greenspointdental.com/es/areas-de-servicio/greenspoint/',
+      item: 'https://greenspointdental.com/es/areas-de-servicio/greenspoint',
     },
   ],
 };
