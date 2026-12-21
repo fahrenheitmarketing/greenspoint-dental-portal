@@ -5,7 +5,6 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
-import OAuthConsent from './pages/OAuthConsent';
 
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
@@ -243,7 +242,6 @@ const AuthenticatedApp = () => {
 
   return (
     <Routes>
-      <Route path="/oauth/consent" element={<OAuthConsent />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
