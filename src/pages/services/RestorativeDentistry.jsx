@@ -6,7 +6,6 @@ import { motion } from 'framer-motion';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import InternalLinkHub from '@/components/seo/InternalLinkHub';
 import ServiceArticles from '@/components/services/ServiceArticles';
-import SmileSimulator from '@/components/services/SmileSimulator';
 
 const services = [
   {
@@ -101,8 +100,6 @@ export default function RestorativeDentistry() {
           </div>
         </div>
       </section>
-
-      <SmileSimulator />
 
       <section className="py-20 bg-muted/50">
         <div className="max-w-3xl mx-auto px-4">
