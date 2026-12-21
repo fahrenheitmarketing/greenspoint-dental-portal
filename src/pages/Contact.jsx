@@ -1,61 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Phone, MapPin, Clock, Globe, CheckCircle } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Phone, MapPin, Clock, Globe } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
-
-const RECAPTCHA_SITE_KEY = '6LdgfCgtAAAAANoWl1_s1qnYnxQnyeXgyij4t3MI';
+import ContactForm from '@/components/contact/ContactForm';
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', message: '', honeypot: '' });
-  const [recaptchaToken, setRecaptchaToken] = useState(null);
-  const [recaptchaError, setRecaptchaError] = useState(false);
-  const recaptchaRef = useRef(null);
-
   useEffect(() => {
     base44.analytics.track({ eventName: 'contact_page_viewed' });
   }, []);
-
-  useEffect(() => {
-    // Load reCAPTCHA script if not already present
-    if (!document.getElementById('recaptcha-script')) {
-      const script = document.createElement('script');
-      script.id = 'recaptcha-script';
-      script.src = 'https://www.google.com/recaptcha/api.js';
-      script.async = true;
-      script.defer = true;
-      document.head.appendChild(script);
-    }
-
-    // Expose callback for reCAPTCHA
-    window.onRecaptchaSuccess = (token) => {
-      setRecaptchaToken(token);
-      setRecaptchaError(false);
-    };
-    window.onRecaptchaExpired = () => {
-      setRecaptchaToken(null);
-    };
-
-    return () => {
-      delete window.onRecaptchaSuccess;
-      delete window.onRecaptchaExpired;
-    };
-  }, []);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Honeypot check — bots fill hidden fields, humans don't
-    if (form.honeypot) return;
-    // reCAPTCHA check
-    if (!recaptchaToken) {
-      setRecaptchaError(true);
-      return;
-    }
-    setSubmitted(true);
-  };
 
   return (
     <div>
@@ -84,103 +36,7 @@ export default function Contact() {
               animate={{ opacity: 1, x: 0 }}
             >
               <h2 className="font-heading text-2xl text-foreground mb-6">Schedule Your First Visit</h2>
-              {submitted ? (
-                <div className="p-10 rounded-2xl bg-primary/5 border border-primary/20 text-center">
-                  <CheckCircle className="w-12 h-12 text-primary mx-auto mb-4" />
-                  <h3 className="font-heading text-2xl text-foreground mb-2">Thank You!</h3>
-                  <p className="text-muted-foreground">
-                    We've received your message and will call you within one business day to confirm your appointment. ¡Gracias por contactarnos!
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  {/* Honeypot — hidden from real users, bots fill it */}
-                  <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', overflow: 'hidden' }}>
-                    <label htmlFor="website">Website</label>
-                    <input
-                      id="website"
-                      name="website"
-                      type="text"
-                      tabIndex="-1"
-                      autoComplete="off"
-                      value={form.honeypot}
-                      onChange={(e) => setForm({ ...form, honeypot: e.target.value })}
-                    />
-                  </div>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">First Name *</label>
-                      <Input
-                        required
-                        value={form.firstName}
-                        onChange={(e) => setForm({...form, firstName: e.target.value})}
-                        placeholder="Your first name"
-                        className="rounded-xl"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">Last Name</label>
-                      <Input
-                        value={form.lastName}
-                        onChange={(e) => setForm({...form, lastName: e.target.value})}
-                        placeholder="Your last name"
-                        className="rounded-xl"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Email</label>
-                    <Input
-                      type="email"
-                      value={form.email}
-                      onChange={(e) => setForm({...form, email: e.target.value})}
-                      placeholder="your@email.com"
-                      className="rounded-xl"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Phone *</label>
-                    <Input
-                      required
-                      type="tel"
-                      value={form.phone}
-                      onChange={(e) => setForm({...form, phone: e.target.value})}
-                      placeholder="(555) 123-4567"
-                      className="rounded-xl"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Message</label>
-                    <Textarea
-                      value={form.message}
-                      onChange={(e) => setForm({...form, message: e.target.value})}
-                      placeholder="Tell us how we can help you..."
-                      rows={4}
-                      className="rounded-xl"
-                    />
-                  </div>
-                  {/* reCAPTCHA v2 */}
-                  <div>
-                    <div
-                      ref={recaptchaRef}
-                      className="g-recaptcha"
-                      data-sitekey={RECAPTCHA_SITE_KEY}
-                      data-callback="onRecaptchaSuccess"
-                      data-expired-callback="onRecaptchaExpired"
-                    />
-                    {recaptchaError && (
-                      <p className="text-sm text-destructive mt-2">Please complete the reCAPTCHA to continue.</p>
-                    )}
-                  </div>
-
-                  <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-full font-semibold">
-                    Request Appointment
-                  </Button>
-                  <p className="text-xs text-muted-foreground text-center">
-                    We'll call you within one business day to confirm. Se habla español.
-                  </p>
-                </form>
-              )}
+              <ContactForm lang="en" />
             </motion.div>
 
             {/* Info */}

@@ -1,18 +1,9 @@
-import React, { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Phone, MapPin, Clock, Globe, CheckCircle } from 'lucide-react';
+import React from 'react';
+import { Phone, MapPin, Clock, Globe } from 'lucide-react';
 import { motion } from 'framer-motion';
+import ContactForm from '@/components/contact/ContactForm';
 
 export default function ContactES() {
-  const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', message: '' });
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
     <div>
@@ -31,40 +22,7 @@ export default function ContactES() {
           <div className="grid lg:grid-cols-2 gap-16">
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
               <h2 className="font-heading text-2xl text-foreground mb-6">Programa Tu Primera Visita</h2>
-              {submitted ? (
-                <div className="p-10 rounded-2xl bg-primary/5 border border-primary/20 text-center">
-                  <CheckCircle className="w-12 h-12 text-primary mx-auto mb-4" />
-                  <h3 className="font-heading text-2xl text-foreground mb-2">¡Gracias!</h3>
-                  <p className="text-muted-foreground">Hemos recibido tu mensaje y te llamaremos dentro de un día hábil para confirmar tu cita. ¡Gracias por contactarnos!</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">Nombre *</label>
-                      <Input required value={form.firstName} onChange={(e) => setForm({...form, firstName: e.target.value})} placeholder="Tu nombre" className="rounded-xl" />
-                    </div>
-                    <div>
-                      <label className="text-sm font-medium text-foreground mb-1.5 block">Apellido</label>
-                      <Input value={form.lastName} onChange={(e) => setForm({...form, lastName: e.target.value})} placeholder="Tu apellido" className="rounded-xl" />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Correo Electrónico</label>
-                    <Input type="email" value={form.email} onChange={(e) => setForm({...form, email: e.target.value})} placeholder="tu@correo.com" className="rounded-xl" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Teléfono *</label>
-                    <Input required type="tel" value={form.phone} onChange={(e) => setForm({...form, phone: e.target.value})} placeholder="(555) 123-4567" className="rounded-xl" />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Mensaje</label>
-                    <Textarea value={form.message} onChange={(e) => setForm({...form, message: e.target.value})} placeholder="Cuéntanos cómo podemos ayudarte..." rows={4} className="rounded-xl" />
-                  </div>
-                  <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-full font-semibold">Solicitar Cita</Button>
-                  <p className="text-xs text-muted-foreground text-center">Te llamaremos dentro de un día hábil para confirmar. Se habla español.</p>
-                </form>
-              )}
+              <ContactForm lang="es" />
             </motion.div>
 
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">

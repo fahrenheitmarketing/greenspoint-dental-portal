@@ -1,0 +1,130 @@
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "first_name": {
+      "type": "string",
+      "description": "Visitor first name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Visitor last name"
+    },
+    "email": {
+      "type": "string",
+      "description": "Visitor email (optional)"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Visitor phone as typed"
+    },
+    "message": {
+      "type": "string",
+      "description": "Visitor message"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "es"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "description": "Language of the page the form was sent from"
+    },
+    "source_url": {
+      "type": "string",
+      "description": "Page URL the form was sent from"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "spam"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "new",
+      "description": "new = real lead, spam = caught by spam rules"
+    },
+    "spam_reason": {
+      "type": "string",
+      "description": "Why the lead was marked spam, plus notes such as an unreachable security check"
+    },
+    "ip_hash": {
+      "type": "string",
+      "description": "Salted SHA-256 hash of the visitor IP, used for rate limiting"
+    },
+    "email_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sent",
+        "failed",
+        "skipped"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "description": "Notification email result"
+    },
+    "email_error": {
+      "type": "string",
+      "description": "Email error details when sending failed"
+    },
+    "klaviyo_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "synced",
+        "failed",
+        "skipped"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "red",
+        "yellow"
+      ],
+      "description": "Klaviyo profile sync result"
+    },
+    "klaviyo_error": {
+      "type": "string",
+      "description": "Klaviyo error details when the sync failed"
+    }
+  },
+  "required": [
+    "first_name",
+    "phone",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
