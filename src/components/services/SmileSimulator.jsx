@@ -46,39 +46,32 @@ export default function SmileSimulator() {
     setError(null);
     setResult(null);
 
-    // Upload the photo first
-    const { file_url } = await base44.integrations.Core.UploadFile({ file: photo });
+    try {
+      // Store the photo privately, then let the server run the AI steps.
+      // The prompts and the AI calls themselves live in the simulateSmile
+      // backend function, so a visitor cannot trigger them directly.
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file: photo });
 
-    // Analyze the face to get a good description for prompting
-    const analysis = await base44.integrations.Core.InvokeLLM({
-      prompt: `Analyze this dental patient photo. Describe: 1) the person's approximate age range and gender, 2) their skin tone, 3) their hair color and style, 4) the current state of their teeth (color, alignment, any gaps/chips). Be concise and factual. This will be used for a dental smile simulation.`,
-      file_urls: [file_url],
-      response_json_schema: {
-        type: 'object',
-        properties: {
-          age_range: { type: 'string' },
-          gender: { type: 'string' },
-          skin_tone: { type: 'string' },
-          hair: { type: 'string' },
-          current_teeth: { type: 'string' },
-        },
-      },
-    });
+      const response = await base44.functions.invoke('simulateSmile', {
+        file_uri,
+        treatment: treatment.id,
+      });
 
-    const treatmentPrompts = {
-      whitening: 'perfectly whitened, brilliantly white teeth (8-10 shades brighter), natural tooth shape preserved',
-      veneers: 'perfect porcelain veneers — beautifully shaped, uniformly white, even spacing, no chips or gaps, Hollywood smile',
-      implants: 'complete set of teeth with any missing teeth replaced by natural-looking dental implants, full healthy smile',
-      full: 'complete smile makeover: perfectly white, straight, ideally proportioned teeth with flawless porcelain veneers and professional whitening result',
-    };
+      const data = response?.data || {};
+      if (!data.result_url) {
+        throw new Error(data.error || 'The simulation could not be generated. Please try again.');
+      }
 
-    const { url } = await base44.integrations.Core.GenerateImage({
-      prompt: `Professional dental before/after simulation photo. A realistic portrait photo of a ${analysis.age_range} ${analysis.gender} with ${analysis.skin_tone} skin tone and ${analysis.hair} hair, showing a confident smile with ${treatmentPrompts[treatment.id]}. The face should closely match the reference image. Photorealistic, professional dental photography style, soft studio lighting, close-up smile shot. The teeth transformation should be realistic and achievable by modern dentistry.`,
-      existing_image_urls: [file_url],
-    });
-
-    setResult(url);
-    setLoading(false);
+      setResult(data.result_url);
+    } catch (err) {
+      setError(
+        err?.response?.data?.error ||
+          err?.message ||
+          'Something went wrong creating your simulation. Please try again.'
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
@@ -188,9 +181,15 @@ export default function SmileSimulator() {
                 </span>
               )}
             </Button>
-          </div>
 
-          {/* Right: Result */}
+            {error && (
+              <p className="text-sm text-destructive" role="alert">
+                {error}
+              </p>
+            )}
+            </div>
+
+            {/* Right: Result */}
           <div className="min-h-72">
             <AnimatePresence mode="wait">
               {result ? (
