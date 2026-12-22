@@ -49,7 +49,7 @@ export default function HeroSection() {
                 <span className="font-medium">4.9 on Google</span>
               </div>
               <span className="text-border">|</span>
-              <span>200+ verified reviews</span>
+              <span>400+ verified reviews</span>
               <span className="text-border">|</span>
               <span>Serving Houston since 1997</span>
             </div>
