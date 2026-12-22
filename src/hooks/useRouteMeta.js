@@ -7,7 +7,8 @@ import { applyRouteMeta, serviceAreaAlternates, setAlternates } from '@/lib/rout
  * alternates for the current static route.
  *
  * Routes without an entry (blog posts, neighborhood pages) keep their own
- * metadata; for those we only drop stale alternates left by the previous page.
+ * title and description; here we only reset the alternates, rebuilding them for
+ * neighborhood pages. Also keeps <html lang> in step with the page language.
  */
 export default function useRouteMeta() {
   const { pathname } = useLocation();
