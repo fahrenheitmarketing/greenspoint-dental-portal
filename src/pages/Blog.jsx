@@ -140,7 +140,7 @@ export default function Blog() {
           ) : filtered.length === 0 ? (
             <div className="text-center py-20">
               <BookOpen className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <h3 className="font-heading text-xl text-foreground mb-2">No articles found</h3>
+              <h2 className="font-heading text-xl text-foreground mb-2">No articles found</h2>
               <p className="text-muted-foreground">Try a different category or search term.</p>
             </div>
           ) : (
@@ -171,9 +171,9 @@ export default function Blog() {
                           <Badge className={`${categoryColors[post.category] || 'bg-muted text-muted-foreground'} mb-3 text-xs`}>
                             {categoryLabels[post.category] || post.category}
                           </Badge>
-                          <h3 className="font-heading text-lg text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                          <h2 className="font-heading text-lg text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
                             {post.title}
-                          </h3>
+                          </h2>
                           <p className="text-sm text-muted-foreground line-clamp-3">{post.excerpt}</p>
                           <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-muted-foreground">
                             <div className="flex items-center gap-1">

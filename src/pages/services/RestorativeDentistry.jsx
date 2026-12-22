@@ -92,7 +92,7 @@ export default function RestorativeDentistry() {
               >
                 <div className="flex items-start gap-3 mb-3">
                   <CheckCircle className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-                  <h3 className="font-heading text-xl text-foreground">{service.title}</h3>
+                  <h2 className="font-heading text-xl text-foreground">{service.title}</h2>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed pl-8">{service.description}</p>
               </motion.div>

@@ -53,7 +53,7 @@ export default function RestorativeDentistryES() {
               <motion.div key={service.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="p-7 rounded-2xl bg-card border border-border hover:shadow-lg transition-all">
                 <div className="flex items-start gap-3 mb-3">
                   <CheckCircle className="w-5 h-5 text-accent mt-0.5 shrink-0" />
-                  <h3 className="font-heading text-xl text-foreground">{service.title}</h3>
+                  <h2 className="font-heading text-xl text-foreground">{service.title}</h2>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed pl-8">{service.description}</p>
               </motion.div>
