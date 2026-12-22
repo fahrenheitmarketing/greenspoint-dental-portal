@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
@@ -18,6 +18,9 @@ import PostHubSection from '@/components/blog/PostHubSection';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
 import InternalLinkHubES from '@/components/seo/InternalLinkHubES';
 import useNoIndex from '@/hooks/useNoIndex';
+import { applyContentMeta, canonicalUrl, excerptFrom } from '@/lib/routeMeta';
+import { postPath } from '@/lib/postPaths';
+import { BUSINESS_ID, toJsonLdString } from '@/lib/businessSchema';
 
 const categoryLabels = {
   'general-dentistry': 'Odontología General',
@@ -42,6 +45,24 @@ export default function BlogPostPageES({ slug }) {
 
   // Un artículo que aún no está publicado (o no existe) no tiene nada que indexar.
   useNoIndex(!isLoading && !post);
+
+  // Cada artículo lleva su propio título, descripción, URL canónica y
+  // alternativas inglés/español cuando el registro ya cargó.
+  useEffect(() => {
+    if (!post) return;
+    const path = postPath(post, 'es');
+    const alternate = post.translation_slug ? postPath(post.translation_slug, 'en') : null;
+    applyContentMeta({
+      title: `${post.title_es || post.title} | Greenspoint Dental`,
+      description: excerptFrom(post.excerpt_es || post.excerpt || post.content_es || post.content),
+      path,
+      alternates: [
+        ...(alternate ? [{ hreflang: 'en', path: alternate }] : []),
+        { hreflang: 'es', path },
+        { hreflang: 'x-default', path: alternate || path },
+      ],
+    });
+  }, [post]);
 
   if (isLoading) {
     return (
@@ -78,8 +99,23 @@ export default function BlogPostPageES({ slug }) {
     content = content.replace('<!--BASE44_SPLIT-->', '') + (post.content || '');
   }
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: excerptFrom(post.excerpt_es || post.excerpt || post.content_es || post.content),
+    image: post.image_url ? [post.image_url] : undefined,
+    datePublished: post.published_date || post.created_date,
+    dateModified: post.updated_date || post.published_date || post.created_date,
+    author: { '@type': 'Organization', name: post.author || 'Equipo de Greenspoint Dental' },
+    publisher: { '@id': BUSINESS_ID },
+    mainEntityOfPage: canonicalUrl(postPath(post, 'es')),
+    inLanguage: 'es',
+  };
+
   return (
     <div>
+      <script type="application/ld+json">{toJsonLdString(articleSchema)}</script>
       {/* Header */}
       <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-12 md:py-16">
         <div className="max-w-3xl mx-auto px-4">

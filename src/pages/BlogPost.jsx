@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
@@ -18,6 +18,9 @@ import { Breadcrumbs } from '@/components/service-areas/greenspoint/Breadcrumbs'
 import InternalLinkHub from '@/components/seo/InternalLinkHub';
 import InlineAreaLinks from '@/components/blog/InlineAreaLinks';
 import useNoIndex from '@/hooks/useNoIndex';
+import { applyContentMeta, canonicalUrl, excerptFrom } from '@/lib/routeMeta';
+import { postPath } from '@/lib/postPaths';
+import { BUSINESS_ID, toJsonLdString } from '@/lib/businessSchema';
 
 const categoryLabels = {
   'general-dentistry': 'General Dentistry',
@@ -97,6 +100,24 @@ export default function BlogPostPage({ slug }) {
   // A post that is not live yet (or does not exist) has nothing to index.
   useNoIndex(!isLoading && !post);
 
+  // Each article carries its own title, description, canonical URL and
+  // English/Spanish alternates once the record has loaded.
+  useEffect(() => {
+    if (!post) return;
+    const path = postPath(post, 'en');
+    const alternate = post.translation_slug ? postPath(post.translation_slug, 'es') : null;
+    applyContentMeta({
+      title: `${post.title} | Greenspoint Dental`,
+      description: excerptFrom(post.excerpt || post.content),
+      path,
+      alternates: [
+        { hreflang: 'en', path },
+        ...(alternate ? [{ hreflang: 'es', path: alternate }] : []),
+        { hreflang: 'x-default', path },
+      ],
+    });
+  }, [post]);
+
   if (isLoading) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20">
@@ -125,8 +146,23 @@ export default function BlogPostPage({ slug }) {
     );
   }
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: excerptFrom(post.excerpt || post.content),
+    image: post.image_url ? [post.image_url] : undefined,
+    datePublished: post.published_date || post.created_date,
+    dateModified: post.updated_date || post.published_date || post.created_date,
+    author: { '@type': 'Organization', name: post.author || 'Greenspoint Dental Team' },
+    publisher: { '@id': BUSINESS_ID },
+    mainEntityOfPage: canonicalUrl(postPath(post, 'en')),
+    inLanguage: 'en',
+  };
+
   return (
     <div>
+      <script type="application/ld+json">{toJsonLdString(articleSchema)}</script>
       {/* Header */}
       <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-12 md:py-16">
         <div className="max-w-3xl mx-auto px-4">

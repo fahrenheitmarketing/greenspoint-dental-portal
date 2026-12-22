@@ -19,7 +19,7 @@ import Specials from './pages/services/Specials';
 import Financing from './pages/Financing';
 import Blog from './pages/Blog';
 import BlogPostPage from './pages/BlogPost';
-import NewPatients from './pages/NewPatients';
+import NewPatientWelcome from './pages/NewPatientWelcome';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
@@ -203,7 +203,7 @@ import HomeES from './pages/es/Home';
 import AboutES from './pages/es/About';
 import ServicesES from './pages/es/Services';
 import FinancingES from './pages/es/Financing';
-import NewPatientsES from './pages/es/NewPatients';
+import NewPatientWelcomeES from './pages/es/NewPatientWelcomeES';
 import ContactES from './pages/es/Contact';
 import BlogES from './pages/es/Blog';
 import BlogPostPageES from './pages/es/BlogPost';
@@ -254,7 +254,7 @@ const AuthenticatedApp = () => {
         <Route path="/services/specials" element={<Specials />} />
         <Route path="/financing" element={<Financing />} />
         <Route path="/blog" element={<Blog />} />
-        <Route path="/new-patients" element={<NewPatients />} />
+        <Route path="/new-patients" element={<NewPatientWelcome />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/terms-of-service" element={<TermsOfService />} />
@@ -359,7 +359,7 @@ const AuthenticatedApp = () => {
         <Route path="/es/servicios/ortodoncia" element={<OrthodonticsES />} />
         <Route path="/es/servicios/especiales" element={<SpecialsES />} />
         <Route path="/es/financiacion" element={<FinancingES />} />
-        <Route path="/es/nuevos-pacientes" element={<NewPatientsES />} />
+        <Route path="/es/nuevos-pacientes" element={<NewPatientWelcomeES />} />
         <Route path="/es/blog" element={<BlogES />} />
         <Route path="/es/contacto" element={<ContactES />} />
         <Route path="/es/politica-de-privacidad" element={<PrivacyPolicyES />} />

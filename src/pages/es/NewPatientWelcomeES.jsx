@@ -11,7 +11,7 @@ const steps = [
   { number: '04', title: 'Comienza Tu Viaje', description: 'Ya sea una limpieza, un empaste o una restauración completa de tu sonrisa, nos aseguraremos de que te sientas cómodo en cada paso. Tu nuevo viaje de sonrisa comienza aquí.' },
 ];
 
-export default function NewPatientsES() {
+export default function NewPatientWelcomeES() {
   return (
     <div>
       <section className="bg-gradient-to-br from-primary/5 via-background to-secondary/5 py-16 md:py-24">

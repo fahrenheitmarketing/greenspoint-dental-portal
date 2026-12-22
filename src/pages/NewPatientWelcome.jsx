@@ -28,7 +28,7 @@ const steps = [
   },
 ];
 
-export default function NewPatients() {
+export default function NewPatientWelcome() {
   useEffect(() => {
     base44.analytics.track({ eventName: 'high_intent_page_viewed' });
   }, []);

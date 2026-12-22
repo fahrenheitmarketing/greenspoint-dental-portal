@@ -1,12 +1,18 @@
 import { useEffect } from 'react';
+import { clearAlternates, setCanonical } from '@/lib/routeMeta';
 
 /**
  * Sets the document title and meta description for the current page,
- * then restores the previous values on unmount.
+ * points the canonical URL at the page's own path, then restores the
+ * previous values on unmount.
  */
 export default function usePageMeta({ title, description }) {
   useEffect(() => {
     if (!title) return undefined;
+
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+    setCanonical(path);
+    clearAlternates();
 
     const previousTitle = document.title;
     const tag = document.querySelector('meta[name="description"]');
