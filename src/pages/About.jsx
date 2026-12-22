@@ -65,7 +65,7 @@ export default function About() {
               viewport={{ once: true }}
             >
               <img
-                src="https://media.base44.com/images/public/69e928fd4b865057d3a65de3/11693f3a5_generated_image.png"
+                src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/11693f3a5_generated_image.png"
                 alt="Greenspoint Dental team"
                 className="rounded-3xl shadow-xl w-full"
               />
@@ -102,7 +102,7 @@ export default function About() {
               viewport={{ once: true }}
             >
               <img
-                src="https://media.base44.com/images/public/69e928fd4b865057d3a65de3/2ea50fc7d_louisxray.png"
+                src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/2ea50fc7d_louisxray.png"
                 alt="Dr. Louis P. Bosse"
                 className="rounded-3xl shadow-xl w-full max-w-md mx-auto"
               />

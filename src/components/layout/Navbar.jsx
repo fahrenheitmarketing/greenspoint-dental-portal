@@ -7,7 +7,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { isPostVisible } from '@/lib/blogVisibility';
 
-const LOGO_URL = "https://media.base44.com/images/public/user_696032597527e77c90fca3ba/15765cb4d_image.png";
+const LOGO_URL = "https://media.greenspointdental.com/user_696032597527e77c90fca3ba/15765cb4d_image.png";
 
 // Map between EN and ES route equivalents
 const routeMap = {

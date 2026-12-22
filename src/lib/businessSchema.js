@@ -5,7 +5,7 @@ export const BUSINESS_NODE = {
   '@id': BUSINESS_ID,
   name: 'Greenspoint Dental',
   url: 'https://greenspointdental.com/',
-  image: 'https://media.base44.com/images/public/69e928fd4b865057d3a65de3/ac3a6cc6c_logo.png',
+  image: 'https://media.greenspointdental.com/69e928fd4b865057d3a65de3/ac3a6cc6c_logo.png',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '12523 Greenspoint Dr',

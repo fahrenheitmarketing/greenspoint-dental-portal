@@ -66,7 +66,7 @@ export default function NewPatients() {
               animate={{ opacity: 1, scale: 1 }}
             >
               <img
-                src="https://media.base44.com/images/public/69e928fd4b865057d3a65de3/a17d49ce0_generated_image.png"
+                src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/a17d49ce0_generated_image.png"
                 alt="Happy family with healthy smiles"
                 className="rounded-3xl shadow-xl w-full"
               />
@@ -174,11 +174,11 @@ export default function NewPatients() {
 
           <div className="grid md:grid-cols-2 gap-6">
             {[
-              { name: 'Patient Information', url: 'https://media.base44.com/files/public/69e928fd4b865057d3a65de3/6b3dc7a8c_patient-information.pdf' },
-              { name: 'Medical History Form', url: 'https://media.base44.com/files/public/69e928fd4b865057d3a65de3/a241ed784_medical-history-form.pdf' },
-              { name: 'Informed Consent for Treatment', url: 'https://media.base44.com/files/public/69e928fd4b865057d3a65de3/1a3fd91a8_INFORMED-CONSENT-FOR-TREATMENT.pdf' },
-              { name: 'Acknowledgement of Receipt', url: 'https://media.base44.com/files/public/69e928fd4b865057d3a65de3/34e68004b_acknowledgement-of-receipt.pdf' },
-              { name: 'Privacy Policy', url: 'https://media.base44.com/files/public/69e928fd4b865057d3a65de3/7fb01bef4_privacy.pdf' },
+              { name: 'Patient Information', url: 'https://media.greenspointdental.com/files/69e928fd4b865057d3a65de3/6b3dc7a8c_patient-information.pdf' },
+              { name: 'Medical History Form', url: 'https://media.greenspointdental.com/files/69e928fd4b865057d3a65de3/a241ed784_medical-history-form.pdf' },
+              { name: 'Informed Consent for Treatment', url: 'https://media.greenspointdental.com/files/69e928fd4b865057d3a65de3/1a3fd91a8_INFORMED-CONSENT-FOR-TREATMENT.pdf' },
+              { name: 'Acknowledgement of Receipt', url: 'https://media.greenspointdental.com/files/69e928fd4b865057d3a65de3/34e68004b_acknowledgement-of-receipt.pdf' },
+              { name: 'Privacy Policy', url: 'https://media.greenspointdental.com/files/69e928fd4b865057d3a65de3/7fb01bef4_privacy.pdf' },
             ].map((form, i) => (
               <motion.a
                 key={form.name}

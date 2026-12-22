@@ -34,7 +34,7 @@ export default function CosmeticDentistryES() {
               <p className="text-lg text-muted-foreground leading-relaxed">Tu sonrisa es una de las cosas más poderosas que tienes. Abre puertas, construye conexiones y aumenta la confianza. Si no estás feliz con tu sonrisa, podemos ayudarte a cambiarla — y puede ser más asequible de lo que piensas.</p>
             </div>
             <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="flex items-end justify-center h-full">
-              <img src="https://media.base44.com/images/public/69e928fd4b865057d3a65de3/882f9e20f_generated_image.png" alt="Mujer con hermosa sonrisa" className="w-full h-full object-cover" />
+              <img src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/882f9e20f_generated_image.png" alt="Mujer con hermosa sonrisa" className="w-full h-full object-cover" />
             </motion.div>
           </div>
         </div>
