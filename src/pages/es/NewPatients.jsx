@@ -5,7 +5,7 @@ import { CheckCircle, Heart, Globe, DollarSign, Shield, Smile, Download } from '
 import { motion } from 'framer-motion';
 
 const steps = [
-  { number: '01', title: 'Programa Tu Visita', description: 'Llámanos al (281) 823-9987 o completa nuestro formulario en línea. Nuestro equipo bilingüe encontrará un momento que funcione para ti. Responderemos cualquier pregunta que tengas por adelantado.' },
+  { number: '01', title: 'Programa Tu Visita', description: 'Llámanos al (281) 876-2278 o completa nuestro formulario en línea. Nuestro equipo bilingüe encontrará un momento que funcione para ti. Responderemos cualquier pregunta que tengas por adelantado.' },
   { number: '02', title: 'Tu Primera Cita', description: 'Comenzamos con radiografías digitales y un examen completo. Nos tomamos el tiempo para escuchar tus preocupaciones y entender tu historia dental — sin juzgarte.' },
   { number: '03', title: 'Plan de Tratamiento Claro', description: 'Si se necesita tratamiento, explicaremos cada opción en lenguaje sencillo y te mostraremos los costos por adelantado. Trabajaremos con tu seguro y discutiremos financiamiento si es necesario.' },
   { number: '04', title: 'Comienza Tu Viaje', description: 'Ya sea una limpieza, un empaste o una restauración completa de tu sonrisa, nos aseguraremos de que te sientas cómodo en cada paso. Tu nuevo viaje de sonrisa comienza aquí.' },
@@ -129,8 +129,8 @@ export default function NewPatientsES() {
           <h2 className="font-heading text-3xl text-foreground mb-4">¿Listo para Comenzar?</h2>
           <p className="text-muted-foreground mb-8">Da el primer paso hacia una sonrisa más saludable. Tu primera consulta es gratuita, y nuestro equipo te ayudará en cada paso del camino.</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="tel:+12818239987">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full px-8 font-semibold">Llamar (281) 823-9987</Button>
+            <a href="tel:+12818762278">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full px-8 font-semibold">Llamar (281) 876-2278</Button>
             </a>
             <Link to="/es/contacto">
               <Button size="lg" variant="outline" className="rounded-full px-8 font-semibold border-primary/30 text-primary">Reservar en Línea</Button>

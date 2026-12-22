@@ -329,8 +329,8 @@ export default function ContactForm({ lang = 'en' }) {
           <p>{t.errors[formError]}</p>
           <p className="mt-1">
             {t.callFallback}{' '}
-            <a href="tel:+12818239987" className="font-semibold underline">
-              (281) 823-9987
+            <a href="tel:+12818762278" className="font-semibold underline">
+              (281) 876-2278
             </a>
             .
           </p>

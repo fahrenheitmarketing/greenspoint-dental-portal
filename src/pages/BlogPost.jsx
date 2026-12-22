@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, Clock, User, Calendar } from 'lucide-react';
 import { format } from 'date-fns';
 import { isPostLive, isPostRetired } from '@/lib/blogVisibility';
+import { normalizePhone } from '@/lib/phone';
 import ReactMarkdown from 'react-markdown';
 import LanguageSwitcher from '@/components/blog/LanguageSwitcher';
 import PostHubSection from '@/components/blog/PostHubSection';
@@ -180,7 +181,7 @@ export default function BlogPostPage({ slug }) {
                 li: ({node, ...props}) => <li className="text-muted-foreground" {...props} />
               }}
             >
-              {post.content.replace(/^# .*\n/, '')}
+              {normalizePhone(post.content).replace(/^# .*\n/, '')}
             </ReactMarkdown>
           </article>
           <InlineAreaLinks />

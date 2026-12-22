@@ -10,6 +10,7 @@ import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import ReactMarkdown from 'react-markdown';
 import { isPostLive, isPostRetired } from '@/lib/blogVisibility';
+import { normalizePhone } from '@/lib/phone';
 import { postBreadcrumbs } from '@/lib/serviceHubs';
 import { Breadcrumbs } from '@/components/service-areas/greenspoint/Breadcrumbs';
 import LanguageSwitcher from '@/components/blog/LanguageSwitcher';
@@ -132,7 +133,7 @@ export default function BlogPostPageES({ slug }) {
                 li: ({node, ...props}) => <li className="text-muted-foreground" {...props} />
               }}
             >
-              {content.replace(/^# .*\n/, '')}
+              {normalizePhone(content).replace(/^# .*\n/, '')}
             </ReactMarkdown>
           </article>
           <InlineAreaLinks lang="es" />

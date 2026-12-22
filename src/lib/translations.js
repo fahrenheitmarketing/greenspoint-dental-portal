@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     navbar: {
-      phone: "(281) 823-9987",
+      phone: "(281) 876-2278",
       address: "12523 Greenspoint Dr, Houston, TX 77060",
       language: "English & Español",
       home: "Home",
@@ -99,7 +99,7 @@ export const translations = {
       questionSpreadCost: "I need a lot of dental work. Can I spread out the cost?",
       ctaPayment: "Questions About Payment?",
       ctaPaymentDesc: "Our friendly, bilingual team is happy to walk you through your options. Call us or send a message — we're here to help.",
-      ctaCall: "Call (281) 823-9987",
+      ctaCall: "Call (281) 876-2278",
       ctaMessage: "Send a Message",
       careCredit: "CareCredit",
       careCreditDesc: "Finance your dental care with low monthly payments. CareCredit offers promotional financing for treatments like crowns, braces, implants, and more. Apply online in minutes.",
@@ -210,7 +210,7 @@ export const translations = {
       expectDesc: "Your First Visit, Step by Step",
       expectText: "We've designed our process to be straightforward and stress-free. Here's exactly what happens when you visit us for the first time.",
       step1: "Schedule Your Visit",
-      step1Desc: "Call us at (281) 823-9987 or fill out our online form. Our bilingual team will find a time that works for you. We'll answer any questions you have upfront.",
+      step1Desc: "Call us at (281) 876-2278 or fill out our online form. Our bilingual team will find a time that works for you. We'll answer any questions you have upfront.",
       step2: "Your First Appointment",
       step2Desc: "We start with digital X-rays and a thorough exam. We'll take the time to listen to your concerns and understand your dental history — without any judgment.",
       step3: "Clear Treatment Plan",
@@ -240,7 +240,7 @@ export const translations = {
       pdfDownload: "PDF Download",
       readyTitle: "Ready to Get Started?",
       readyDesc: "Take the first step toward a healthier smile. Your first consultation is complimentary, and our team will help you every step of the way. Se habla español.",
-      callButton: "Call (281) 823-9987",
+      callButton: "Call (281) 876-2278",
       bookOnline: "Book Online",
     },
     contact: {
@@ -306,7 +306,7 @@ export const translations = {
       faq5A: "Yes! For major treatments, we create a phased treatment plan that prioritizes what's most urgent and spreads the work (and cost) over multiple visits. Combined with our financing options, even extensive dental work becomes manageable.",
       ctaPayment: "Questions About Payment?",
       ctaPaymentDesc: "Our friendly, bilingual team is happy to walk you through your options. Call us or send a message — we're here to help.",
-      ctaCall: "Call (281) 823-9987",
+      ctaCall: "Call (281) 876-2278",
       ctaMessage: "Send a Message",
     },
     blog: {
@@ -452,7 +452,7 @@ export const translations = {
   },
   es: {
     navbar: {
-      phone: "(281) 823-9987",
+      phone: "(281) 876-2278",
       address: "12523 Greenspoint Dr, Houston, TX 77060",
       language: "English & Español",
       home: "Inicio",
@@ -550,7 +550,7 @@ export const translations = {
       questionSpreadCost: "Necesito mucho trabajo dental. ¿Puedo distribuir el costo?",
       ctaPayment: "¿Preguntas sobre Pago?",
       ctaPaymentDesc: "Nuestro equipo amable y bilingüe está feliz de guiarte a través de tus opciones. Llámanos o envía un mensaje, estamos aquí para ayudarte.",
-      ctaCall: "Llamar (281) 823-9987",
+      ctaCall: "Llamar (281) 876-2278",
       ctaMessage: "Enviar un Mensaje",
 
       },
@@ -653,7 +653,7 @@ export const translations = {
       expectDesc: "Tu Primera Visita, Paso a Paso",
       expectText: "Hemos diseñado nuestro proceso para ser directo y libre de estrés. Aquí está exactamente lo que sucede cuando nos visitas por primera vez.",
       step1: "Programa Tu Visita",
-      step1Desc: "Llámanos al (281) 823-9987 o completa nuestro formulario en línea. Nuestro equipo bilingüe encontrará un momento que funcione para ti. Responderemos cualquier pregunta que tengas por adelantado.",
+      step1Desc: "Llámanos al (281) 876-2278 o completa nuestro formulario en línea. Nuestro equipo bilingüe encontrará un momento que funcione para ti. Responderemos cualquier pregunta que tengas por adelantado.",
       step2: "Tu Primera Cita",
       step2Desc: "Comenzamos con radiografías digitales y un examen completo. Nos tomamos el tiempo para escuchar tus preocupaciones y entender tu historia dental, sin juzgarte.",
       step3: "Plan de Tratamiento Claro",
@@ -683,7 +683,7 @@ export const translations = {
       pdfDownload: "Descarga PDF",
       readyTitle: "¿Listo para Comenzar?",
       readyDesc: "Da el primer paso hacia una sonrisa más saludable. Tu primera consulta es gratuita, y nuestro equipo te ayudará en cada paso del camino. Se habla español.",
-      callButton: "Llamar (281) 823-9987",
+      callButton: "Llamar (281) 876-2278",
       bookOnline: "Reservar en Línea",
     },
     contact: {
@@ -749,7 +749,7 @@ export const translations = {
       faq5A: "¡Sí! Para tratamientos mayores, creamos un plan de tratamiento por fases que prioriza lo más urgente y distribuye el trabajo (y el costo) en múltiples visitas. Combinado con nuestras opciones de financiamiento, incluso el trabajo dental extenso se vuelve manejable.",
       ctaPayment: "¿Preguntas sobre Pago?",
       ctaPaymentDesc: "Nuestro equipo amigable y bilingüe está feliz de guiarte a través de tus opciones. Llámanos o envía un mensaje, estamos aquí para ayudarte.",
-      ctaCall: "Llamar (281) 823-9987",
+      ctaCall: "Llamar (281) 876-2278",
       ctaMessage: "Enviar un Mensaje",
     },
     blog: {

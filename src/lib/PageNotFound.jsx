@@ -10,7 +10,7 @@ const COPY = {
     home: 'Back to Home',
     contact: 'Book an Appointment',
     services: 'Our Services',
-    call: 'Call us: (281) 823-9987',
+    call: 'Call us: (281) 876-2278',
     homePath: '/',
     contactPath: '/contact',
     servicesPath: '/services',
@@ -21,7 +21,7 @@ const COPY = {
     home: 'Volver al Inicio',
     contact: 'Reserva una Cita',
     services: 'Nuestros Servicios',
-    call: 'Llámanos: (281) 823-9987',
+    call: 'Llámanos: (281) 876-2278',
     homePath: '/es',
     contactPath: '/es/contacto',
     servicesPath: '/es/servicios',
@@ -77,7 +77,7 @@ export default function PageNotFound({}) {
         </div>
 
         <a
-          href="tel:+12818239987"
+          href="tel:+12818762278"
           className="mt-8 inline-flex items-center gap-2 font-body text-base font-semibold text-primary hover:underline"
         >
           <Phone className="h-4 w-4" aria-hidden="true" />

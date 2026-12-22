@@ -141,8 +141,8 @@ export default function GreenRidgeNorth() {
           </span>
           <span className="flex items-center gap-2 text-foreground">
             <Phone className="h-4 w-4 text-secondary" />
-            <a href="tel:+12818239987" className="font-medium text-primary hover:underline">
-              (281) 823-9987
+            <a href="tel:+12818762278" className="font-medium text-primary hover:underline">
+              (281) 876-2278
             </a>
           </span>
         </div>
@@ -285,14 +285,14 @@ export default function GreenRidgeNorth() {
                 Book Your Consultation
               </Button>
             </Link>
-            <a href="tel:+12818239987">
+            <a href="tel:+12818762278">
               <Button
                 size="lg"
                 variant="outline"
                 className="rounded-full border-primary/30 px-8 font-semibold text-primary"
               >
                 <Phone className="mr-2 h-4 w-4" />
-                (281) 823-9987
+                (281) 876-2278
               </Button>
             </a>
           </div>

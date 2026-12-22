@@ -9,7 +9,7 @@ const steps = [
   {
     number: '01',
     title: 'Schedule Your Visit',
-    description: "Call us at (281) 823-9987 or fill out our online form. Our bilingual team will find a time that works for you. We'll answer any questions you have upfront.",
+    description: "Call us at (281) 876-2278 or fill out our online form. Our bilingual team will find a time that works for you. We'll answer any questions you have upfront.",
   },
   {
     number: '02',
@@ -210,9 +210,9 @@ export default function NewPatients() {
             Take the first step toward a healthier smile. Your first consultation is complimentary, and our team will help you every step of the way. Se habla español.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="tel:+12818239987">
+            <a href="tel:+12818762278">
               <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full px-8 font-semibold">
-                Call (281) 823-9987
+                Call (281) 876-2278
               </Button>
             </a>
             <Link to="/contact">

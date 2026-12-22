@@ -104,8 +104,8 @@ export default function ImperialValleyES() {
             <Phone className="h-5 w-5 shrink-0 text-primary" />
             <div>
               <p className="font-heading text-lg text-foreground">
-                <a href="tel:+12818239987" className="hover:underline">
-                  (281) 823-9987
+                <a href="tel:+12818762278" className="hover:underline">
+                  (281) 876-2278
                 </a>
               </p>
               <p className="font-body text-sm text-muted-foreground">llama antes de venir</p>
@@ -281,14 +281,14 @@ export default function ImperialValleyES() {
                 Reserva Tu Cita
               </Button>
             </Link>
-            <a href="tel:+12818239987">
+            <a href="tel:+12818762278">
               <Button
                 size="lg"
                 variant="outline"
                 className="rounded-full border-primary/30 px-8 font-semibold text-primary"
               >
                 <Phone className="mr-2 h-4 w-4" />
-                (281) 823-9987
+                (281) 876-2278
               </Button>
             </a>
           </div>

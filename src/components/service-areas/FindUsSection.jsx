@@ -44,11 +44,11 @@ export default function FindUsSection() {
             </table>
 
             <a
-              href="tel:+12818239987"
+              href="tel:+12818762278"
               className="mt-5 inline-flex items-center gap-2 font-body text-base font-semibold text-primary hover:underline"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
-              Call us: (281) 823-9987
+              Call us: (281) 876-2278
             </a>
 
             <p className="mt-5 font-body text-sm leading-relaxed text-muted-foreground">

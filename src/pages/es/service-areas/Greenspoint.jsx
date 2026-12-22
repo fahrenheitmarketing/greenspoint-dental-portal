@@ -88,11 +88,11 @@ const FAQS = [
   },
   {
     q: '¿Me pueden ver el mismo día si tengo dolor?',
-    a: 'Llámanos al (281) 823-9987 y haremos lo posible por verte el mismo día. Reservamos tiempo cada día para emergencias.',
+    a: 'Llámanos al (281) 876-2278 y haremos lo posible por verte el mismo día. Reservamos tiempo cada día para emergencias.',
   },
   {
     q: '¿Aceptan mi seguro?',
-    a: 'Aceptamos la mayoría de los planes. Llámanos al (281) 823-9987 para confirmar el tuyo. Si no tienes seguro, pregúntanos por planes de pago y financiamiento.',
+    a: 'Aceptamos la mayoría de los planes. Llámanos al (281) 876-2278 para confirmar el tuyo. Si no tienes seguro, pregúntanos por planes de pago y financiamiento.',
   },
   {
     q: '¿Pueden venir mis hijos también?',
@@ -171,8 +171,8 @@ export default function GreenspointES() {
 
           <p className="mt-4 font-body text-sm text-muted-foreground">
             ¿Prefieres hablar? Llama al{' '}
-            <a href="tel:+12818239987" className={`font-semibold text-primary underline-offset-4 hover:underline ${LINK_CLASS}`}>
-              (281) 823-9987
+            <a href="tel:+12818762278" className={`font-semibold text-primary underline-offset-4 hover:underline ${LINK_CLASS}`}>
+              (281) 876-2278
             </a>
             .
           </p>
@@ -219,11 +219,11 @@ export default function GreenspointES() {
               </table>
 
               <a
-                href="tel:+12818239987"
+                href="tel:+12818762278"
                 className="mt-5 inline-flex items-center gap-2 font-body text-base font-semibold text-primary hover:underline"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                Llámanos: (281) 823-9987
+                Llámanos: (281) 876-2278
               </a>
 
               <p className="mt-5 font-body text-sm leading-relaxed text-muted-foreground">
@@ -274,11 +274,11 @@ export default function GreenspointES() {
               dificultad para respirar o tragar, acude a la sala de emergencias más cercana.
             </p>
             <a
-              href="tel:+12818239987"
+              href="tel:+12818762278"
               className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary px-8 py-4 font-body text-lg font-semibold text-secondary-foreground transition-colors hover:bg-secondary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <Phone className="h-5 w-5" aria-hidden="true" />
-              Llama al (281) 823-9987
+              Llama al (281) 876-2278
             </a>
           </div>
         </div>
@@ -318,8 +318,8 @@ export default function GreenspointES() {
           <p className="mt-6 font-body text-sm leading-relaxed text-muted-foreground">
             Aceptamos la mayoría de los planes de seguro, incluidos Aetna, Anthem, Blue Cross, Cigna,
             Guardian, Humana Dental, MetLife, United Healthcare y United Concordia. Llámanos al{' '}
-            <a href="tel:+12818239987" className={LINK_CLASS}>
-              (281) 823-9987
+            <a href="tel:+12818762278" className={LINK_CLASS}>
+              (281) 876-2278
             </a>{' '}
             para confirmar tu plan antes de la visita.{' '}
             <Link to="/es/financiacion" className={LINK_CLASS}>
@@ -405,8 +405,8 @@ export default function GreenspointES() {
             </Link>
             <p className="font-body text-sm text-muted-foreground">
               O llama al{' '}
-              <a href="tel:+12818239987" className={LINK_CLASS}>
-                (281) 823-9987
+              <a href="tel:+12818762278" className={LINK_CLASS}>
+                (281) 876-2278
               </a>
             </p>
           </div>
