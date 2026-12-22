@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import TagManagerRouteTracker from '@/components/analytics/TagManagerRouteTracker';
 
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
@@ -466,6 +467,7 @@ function App() {
       <QueryClientProvider client={queryClientInstance}>
         <Router>
           <AuthenticatedApp />
+          <TagManagerRouteTracker />
         </Router>
         <Toaster />
       </QueryClientProvider>
