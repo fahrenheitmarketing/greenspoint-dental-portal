@@ -4,6 +4,8 @@
 // Blog posts and neighborhood pages set their own metadata from their records,
 // so they are deliberately absent here.
 
+import { SHEET_META } from './sheetMeta';
+
 export const SITE_URL = 'https://greenspointdental.com';
 
 export const DEFAULT_TITLE =
@@ -232,8 +234,8 @@ export function serviceAreaAlternates(path) {
 
 // path -> { title, description, alternates }
 export const ROUTE_META = PAGE_PAIRS.reduce((acc, pair) => {
-  acc[pair.en] = { ...pair.enMeta, alternates: buildAlternates(pair.en, pair.es) };
-  acc[pair.es] = { ...pair.esMeta, alternates: buildAlternates(pair.en, pair.es) };
+  acc[pair.en] = { ...pair.enMeta, ...SHEET_META[pair.en], alternates: buildAlternates(pair.en, pair.es) };
+  acc[pair.es] = { ...pair.esMeta, ...SHEET_META[pair.es], alternates: buildAlternates(pair.en, pair.es) };
   return acc;
 }, {});
 
@@ -299,8 +301,10 @@ export function setAlternates(alternates) {
 
 // Applies metadata for a page that owns its content, such as a blog post.
 export function applyContentMeta({ title, description, path, alternates }) {
-  if (title) document.title = title;
-  setMetaName('description', description);
+  const sheet = SHEET_META[path];
+  const pageTitle = sheet?.title || title;
+  if (pageTitle) document.title = pageTitle;
+  setMetaName('description', sheet?.description || description);
   if (path) setCanonical(path);
   setAlternates(alternates);
 }
