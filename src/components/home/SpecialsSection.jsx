@@ -33,7 +33,8 @@ export default function SpecialsSection() {
                 <div className="flex items-end justify-between">
                   <p className="text-4xl font-heading font-bold text-primary">{special.price}</p>
                   <Link to="/contact" className="text-primary hover:text-primary/80 transition-colors">
-                    <ArrowRight className="w-5 h-5" />
+                    <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                    <span className="sr-only">Ask about our {special.title}</span>
                   </Link>
                 </div>
               </div>
