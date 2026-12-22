@@ -6,8 +6,8 @@ import { motion } from 'framer-motion';
 import { base44 } from '@/api/base44Client';
 import InternalLinkHub from '@/components/seo/InternalLinkHub';
 
-const VENEER_IMAGE = "https://media.greenspointdental.com/69e928fd4b865057d3a65de3/a0da5b2e7_generated_image.png";
-const ORTHO_IMAGE = "https://media.greenspointdental.com/69e928fd4b865057d3a65de3/9f231d14f_generated_image.png";
+const VENEER_IMAGE = "https://media.greenspointdental.com/69e928fd4b865057d3a65de3/5f0be8103715cd12b6b3919e2fb3278b_a0da5b2e7_generated_image.webp";
+const ORTHO_IMAGE = "https://media.greenspointdental.com/69e928fd4b865057d3a65de3/1c03852fb706496642371f5b50e5ea17_9f231d14f_generated_image.webp";
 
 const veneerPackages = [
   {

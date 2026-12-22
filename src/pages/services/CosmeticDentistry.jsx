@@ -63,7 +63,7 @@ export default function CosmeticDentistry() {
               className="flex items-end justify-center h-full"
             >
               <img
-                src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/882f9e20f_generated_image.png"
+                src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/a957c8c1d22cdd8a3d8e9ecbe5d73f0b_882f9e20f_generated_image.webp"
                 alt="Woman with beautiful smile"
                 className="w-full h-full object-cover"
               />

@@ -41,7 +41,7 @@ export default function AboutES() {
               </div>
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              <img src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/11693f3a5_generated_image.png" alt="Equipo de Greenspoint Dental" className="rounded-3xl shadow-xl w-full" />
+              <img src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/1dad078a8514da5cee89712590c2df2b_11693f3a5_generated_image.webp" alt="Equipo de Greenspoint Dental" className="rounded-3xl shadow-xl w-full" />
             </motion.div>
           </div>
         </div>
@@ -66,7 +66,7 @@ export default function AboutES() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <motion.div initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
-              <img src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/2ea50fc7d_louisxray.png" alt="Dr. Louis P. Bosse" className="rounded-3xl shadow-xl w-full max-w-md mx-auto" />
+              <img src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/a7fd7364070a4d7031e0d88e0202a194_2ea50fc7d_louisxray.webp" alt="Dr. Louis P. Bosse" className="rounded-3xl shadow-xl w-full max-w-md mx-auto" />
             </motion.div>
             <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
               <p className="text-secondary font-medium text-sm uppercase tracking-wider mb-3">Conoce a Tu Dentista</p>

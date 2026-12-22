@@ -66,7 +66,7 @@ export default function NewPatientWelcome() {
               animate={{ opacity: 1, scale: 1 }}
             >
               <img
-                src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/a17d49ce0_generated_image.png"
+                src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/fb188adf2bb2eed04a6559faf7136152_a17d49ce0_generated_image.webp"
                 alt="Happy family with healthy smiles"
                 className="rounded-3xl shadow-xl w-full"
               />

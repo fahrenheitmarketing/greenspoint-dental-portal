@@ -34,7 +34,7 @@ export default function NewPatientWelcomeES() {
               </div>
             </div>
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-              <img src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/a17d49ce0_generated_image.png" alt="Familia feliz con sonrisas saludables" className="rounded-3xl shadow-xl w-full" />
+              <img src="https://media.greenspointdental.com/69e928fd4b865057d3a65de3/fb188adf2bb2eed04a6559faf7136152_a17d49ce0_generated_image.webp" alt="Familia feliz con sonrisas saludables" className="rounded-3xl shadow-xl w-full" />
             </motion.div>
           </div>
         </div>
