@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { applyRouteMeta, clearAlternates } from '@/lib/routeMeta';
+import { applyRouteMeta, serviceAreaAlternates, setAlternates } from '@/lib/routeMeta';
 
 /**
  * Applies the central title, meta description, canonical URL and hreflang
@@ -14,7 +14,9 @@ export default function useRouteMeta() {
 
   useEffect(() => {
     const path = pathname.replace(/\/+$/, '') || '/';
+    // index.html ships lang="en", so Spanish pages have to override it.
+    document.documentElement.lang = path === '/es' || path.startsWith('/es/') ? 'es' : 'en';
     const applied = applyRouteMeta(path);
-    if (!applied) clearAlternates();
+    if (!applied) setAlternates(serviceAreaAlternates(path));
   }, [pathname]);
 }

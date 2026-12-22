@@ -221,6 +221,15 @@ function buildAlternates(en, es) {
   ];
 }
 
+// Neighbourhood pages set their own title and description, but their language
+// pairs follow one URL pattern, so the alternates are built here.
+export function serviceAreaAlternates(path) {
+  const match = path.match(/^(?:\/service-areas|\/es\/areas-de-servicio)(\/[^/]+)?$/);
+  if (!match) return [];
+  const slug = match[1] || '';
+  return buildAlternates(`/service-areas${slug}`, `/es/areas-de-servicio${slug}`);
+}
+
 // path -> { title, description, alternates }
 export const ROUTE_META = PAGE_PAIRS.reduce((acc, pair) => {
   acc[pair.en] = { ...pair.enMeta, alternates: buildAlternates(pair.en, pair.es) };
