@@ -42,7 +42,7 @@ export default function HeroSectionES() {
                 <span className="font-medium">4.9 en Google</span>
               </div>
               <span className="text-border">|</span>
-              <span>200+ reseñas verificadas</span>
+              <span>400+ reseñas verificadas</span>
               <span className="text-border">|</span>
               <span>Sirviendo Houston desde 1997</span>
             </div>

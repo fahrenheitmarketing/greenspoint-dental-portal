@@ -20,7 +20,7 @@ export default function TestimonialsSectionES() {
           <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-4">Personas Reales, Sonrisas Reales</h2>
           <div className="flex items-center justify-center gap-2">
             <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-secondary text-secondary" />)}</div>
-            <span className="text-muted-foreground text-sm">4.9 de 5 — 200+ reseñas en Google</span>
+            <span className="text-muted-foreground text-sm">4.9 de 5 — 400+ reseñas en Google</span>
           </div>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
